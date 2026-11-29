@@ -1,0 +1,998 @@
+<!DOCTYPE html><html lang="tg"><head><meta charset="UTF-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>Telegram Aero — Demo</title>
+<script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+<script id="tailwind-config">/** @type {import('tailwindcss').Config} */
+globalThis.tailwind = globalThis.tailwind || {};
+globalThis.tailwind.config = {
+  darkMode: 'class',
+  theme: {
+    extend: {
+      colors: {
+        'accent': '#24A1DE',
+        'success': '#16A34A',
+        'online': '#22C55E',
+        'warning': '#D97706',
+        'chat-canvas': '#EAF2F8',
+        'bubble-out': '#E5F2FF',
+        'on-bubble-out': '#00344C',
+        'bubble-in': '#FFFFFF',
+        'on-bubble-in': '#171C20',
+        'light-primary': '#00658F',
+        'light-on-primary': '#FFFFFF',
+        'light-primary-container': '#24A1DE',
+        'light-on-primary-container': '#00344C',
+        'light-secondary': '#3F627A',
+        'light-on-secondary': '#FFFFFF',
+        'light-secondary-container': '#BDE1FD',
+        'light-on-secondary-container': '#00344C',
+        'light-tertiary': '#855400',
+        'light-on-tertiary': '#FFFFFF',
+        'light-tertiary-container': '#FFDDB7',
+        'light-on-tertiary-container': '#462A00',
+        'light-error': '#BA1A1A',
+        'light-on-error': '#FFFFFF',
+        'light-error-container': '#FFDAD6',
+        'light-on-error-container': '#93000A',
+        'light-background': '#F6FAFF',
+        'light-on-background': '#171C20',
+        'light-surface': '#F6FAFF',
+        'light-surface-container-lowest': '#FFFFFF',
+        'light-surface-container-low': '#F0F4F9',
+        'light-surface-container': '#EAEEF3',
+        'light-surface-container-high': '#E5E8EE',
+        'light-surface-container-highest': '#DFE3E8',
+        'light-on-surface': '#171C20',
+        'light-surface-variant': '#DAE4ED',
+        'light-on-surface-variant': '#3E4850',
+        'light-outline': '#6F7881',
+        'light-outline-variant': '#BEC8D1',
+        'dark-primary': '#86CFFF',
+        'dark-on-primary': '#00344C',
+        'dark-primary-container': '#24A1DE',
+        'dark-on-primary-container': '#00344C',
+        'dark-secondary': '#A7CBE6',
+        'dark-on-secondary': '#0A344A',
+        'dark-secondary-container': '#264A61',
+        'dark-on-secondary-container': '#C8E6FF',
+        'dark-tertiary': '#FFB95D',
+        'dark-on-tertiary': '#462A00',
+        'dark-tertiary-container': '#653E00',
+        'dark-on-tertiary-container': '#FFDDB7',
+        'dark-error': '#FFB4AB',
+        'dark-on-error': '#690005',
+        'dark-error-container': '#93000A',
+        'dark-on-error-container': '#FFDAD6',
+        'dark-background': '#0F1418',
+        'dark-on-background': '#DFE3E8',
+        'dark-surface': '#0F1418',
+        'dark-surface-container-lowest': '#0A0F12',
+        'dark-surface-container-low': '#171C20',
+        'dark-surface-container': '#1B2024',
+        'dark-surface-container-high': '#262B2F',
+        'dark-surface-container-highest': '#313539',
+        'dark-on-surface': '#DFE3E8',
+        'dark-surface-variant': '#3E4850',
+        'dark-on-surface-variant': '#BEC8D1',
+        'dark-outline': '#88929B',
+        'dark-outline-variant': '#3E4850',
+      },
+      borderRadius: {
+        'sm': '6px',
+        'DEFAULT': '10px',
+        'md': '14px',
+        'lg': '18px',
+        'xl': '24px',
+        'full': '9999px',
+      },
+      spacing: {
+        'gutter-xs': '4px',
+        'gutter-sm': '8px',
+        'gutter-md': '12px',
+        'gutter-lg': '16px',
+        'gutter-xl': '24px',
+        'section': '32px',
+        'page-margin': '24px',
+      },
+      fontFamily: {
+        'display': ['"Inter"', 'sans-serif'],
+        'headline': ['"Inter"', 'sans-serif'],
+        'title': ['"Inter"', 'sans-serif'],
+        'body': ['"Inter"', 'sans-serif'],
+        'label': ['"Inter"', 'sans-serif'],
+        'mono': ['"JetBrains Mono"', 'monospace'],
+      },
+      fontSize: {
+        'display-lg': ['36px', { lineHeight: '44px', letterSpacing: '-0.5px', fontWeight: '700' }],
+        'display-lg-mobile': ['28px', { lineHeight: '36px', letterSpacing: '-0.25px', fontWeight: '700' }],
+        'headline-lg': ['24px', { lineHeight: '32px', letterSpacing: '-0.25px', fontWeight: '700' }],
+        'headline-md': ['20px', { lineHeight: '28px', letterSpacing: '-0.15px', fontWeight: '600' }],
+        'title-lg': ['16px', { lineHeight: '24px', letterSpacing: '0px', fontWeight: '600' }],
+        'title-md': ['15px', { lineHeight: '22px', letterSpacing: '0px', fontWeight: '600' }],
+        'body-lg': ['15px', { lineHeight: '22px', letterSpacing: '0px', fontWeight: '400' }],
+        'body-md': ['14px', { lineHeight: '20px', letterSpacing: '0px', fontWeight: '400' }],
+        'body-sm': ['13px', { lineHeight: '18px', letterSpacing: '0px', fontWeight: '400' }],
+        'label-lg': ['14px', { lineHeight: '20px', letterSpacing: '0px', fontWeight: '600' }],
+        'label-md': ['12px', { lineHeight: '16px', letterSpacing: '0.1px', fontWeight: '600' }],
+        'label-sm': ['12px', { lineHeight: '16px', letterSpacing: '0.1px', fontWeight: '500' }],
+        'mono-sm': ['13px', { lineHeight: '18px', letterSpacing: '0px', fontWeight: '500' }],
+      },
+      transitionDuration: {
+        'state-change': '100ms',
+        'surface-enter': '220ms',
+        'surface-exit': '150ms',
+      },
+      transitionDelay: {
+        'state-change': '0ms',
+        'surface-enter': '0ms',
+        'surface-exit': '0ms',
+      },
+      transitionTimingFunction: {
+        'state-change': 'ease-out',
+        'surface-enter': 'cubic-bezier(0.2, 0, 0, 1)',
+        'surface-exit': 'cubic-bezier(0.3, 0, 1, 1)',
+      },
+    },
+  },
+};
+if (typeof module !== 'undefined') module.exports = globalThis.tailwind.config;
+</script>
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=JetBrains+Mono:wght@500&display=swap" rel="stylesheet">
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&display=block" rel="stylesheet">
+<style>
+.material-symbols-outlined{display:inline-block;width:1em;height:1em;line-height:1!important;box-sizing:content-box;overflow:hidden;white-space:nowrap;direction:ltr;vertical-align:middle}
+.app-page{display:none}.app-page.active{display:block}
+#global-nav{position:sticky;top:0;z-index:80;background:rgba(246,250,255,.94);backdrop-filter:blur(12px);border-bottom:1px solid #bec8d1;display:flex;gap:8px;padding:10px;justify-content:center}
+#global-nav button{border-radius:999px;padding:9px 18px;font-weight:600;color:#3e4850}#global-nav button.active{background:#00658f;color:#fff}
+#toast{position:fixed;z-index:120;bottom:22px;left:50%;transform:translateX(-50%);background:#17232d;color:white;padding:12px 18px;border-radius:14px;box-shadow:0 8px 25px #0002;display:none;max-width:90vw}
+#modal-wrap{position:fixed;inset:0;z-index:130;display:none;align-items:center;justify-content:center;background:#0f141899;padding:16px}
+#modal{background:white;color:#17232d;border-radius:18px;padding:22px;max-width:440px;width:100%;box-shadow:0 16px 60px #0004}#modal h3{font-size:20px;font-weight:700;margin-bottom:12px}#modal p{margin:8px 0}#modal .modal-actions{display:flex;gap:8px;justify-content:flex-end;margin-top:18px}#modal button{border-radius:10px;padding:9px 14px;background:#00658f;color:#fff;font-weight:600}#modal button.secondary{background:#e6eef5;color:#17232d}
+.sent-message{align-self:flex-end;background:#d8ecff;color:#06324b;border-radius:16px 16px 4px 16px;padding:10px 14px;max-width:75%;margin:8px 0;box-shadow:0 1px 3px #0001;word-break:break-word}
+.theme-dark{background:#10171d!important;color:#e2eaf0!important}
+.theme-dark #global-nav{background:#141d24;border-color:#33424e}.theme-dark #global-nav button{color:#c4d4e1}.theme-dark #global-nav button.active{background:#1789c0;color:#fff}
+.theme-dark .bg-light-surface,.theme-dark .bg-light-surface-container-lowest,.theme-dark .bg-light-surface-container-low,.theme-dark .bg-light-surface-container,.theme-dark .bg-light-surface-container-high,.theme-dark .bg-light-surface-container-highest{background:#17232d!important}
+.theme-dark .text-light-on-surface,.theme-dark .text-light-on-surface-variant,.theme-dark .text-light-on-secondary-container,.theme-dark .text-light-on-tertiary-container{color:#e2eaf0!important}
+.theme-dark .border-light-outline-variant,.theme-dark .border-light-outline-variant\/60{border-color:#394c5a!important}
+.theme-dark .bg-light-secondary-container{background:#25465c!important}.theme-dark .bg-light-primary{background:#1488bd!important}
+.theme-dark input,.theme-dark textarea{color:#e5eef5!important}.theme-dark #modal{background:#1a2833;color:#e7eff5}
+
+/* Winter mode: icy palette, subtle snowfall, and frosted chat header */
+body.winter-mode{background:#e9f6ff!important;color:#173b59!important}
+body.winter-mode #global-nav{background:rgba(225,244,255,.88);border-color:#b6d8ee}
+body.winter-mode #global-nav button{color:#285577}
+body.winter-mode #global-nav button.active,body.winter-mode #global-nav button.winter-active{background:#197bb5;color:#fff}
+body.winter-mode #page-chats main section[aria-label="Гуфтугӯи фаъол"]{background-color:#e5f4ff!important;background-image:radial-gradient(circle at 20% 12%,rgba(255,255,255,.85) 0 2px,transparent 3px),radial-gradient(circle at 82% 28%,rgba(255,255,255,.7) 0 2px,transparent 3px),radial-gradient(circle at 55% 76%,rgba(255,255,255,.6) 0 1.5px,transparent 3px)!important;background-size:130px 130px,190px 190px,230px 230px!important}
+body.winter-mode #page-chats main section[aria-label="Гуфтугӯи фаъол"] header{background:linear-gradient(120deg,rgba(205,235,255,.97),rgba(239,249,255,.96),rgba(193,227,250,.97))!important;border-bottom:1px solid #a9d2ed!important;box-shadow:0 5px 18px rgba(46,116,160,.12)}
+body.winter-mode #page-chats main section[aria-label="Гуфтугӯи фаъол"] header h1{color:#164d76!important}
+body.winter-mode #page-chats main section[aria-label="Гуфтугӯи фаъол"] header::after{content:"❄  ✦  ❄";font-size:12px;letter-spacing:7px;color:#4d98c9;opacity:.7;position:absolute;right:145px;top:8px;pointer-events:none}
+body.winter-mode #page-chats main section[aria-label="Гуфтугӯи фаъол"]{position:relative;overflow:hidden}
+body.winter-mode #page-chats main section[aria-label="Гуфтугӯи фаъол"]::before{content:"";position:absolute;inset:0;pointer-events:none;z-index:0;opacity:.42;background-image:radial-gradient(circle,#fff 1.4px,transparent 2px),radial-gradient(circle,#fff 1px,transparent 2px);background-size:70px 95px,125px 150px;background-position:0 0,35px 50px;animation:winter-snow 13s linear infinite}
+body.winter-mode #page-chats main section[aria-label="Гуфтугӯи фаъол"]>*{position:relative;z-index:1}
+body.winter-mode .sent-message{background:linear-gradient(135deg,#c8eaff,#e4f5ff);border:1px solid #b2daf2;color:#16415f}
+body.winter-mode #page-chats .bg-bubble-in{background:#f5fbff!important;color:#234c68!important}
+body.winter-mode #page-chats .bg-bubble-out{background:#b8e2ff!important}
+@keyframes winter-snow{from{background-position:0 -120px,35px -180px}to{background-position:0 500px,35px 620px}}
+body.winter-mode #winter-toggle{background:linear-gradient(135deg,#197bb5,#73b9e6);color:#fff;box-shadow:0 3px 12px #197bb533}
+@media(prefers-reduced-motion:reduce){body.winter-mode #page-chats main section[aria-label="Гуфтугӯи фаъол"]::before{animation:none}}
+
+@media(max-width:760px){#global-nav{justify-content:space-around}#global-nav button{padding:8px 10px;font-size:13px}.app-page>body{min-height:100vh}
+.app-page>div{display:block!important;min-height:0!important;height:auto!important}
+.app-page>div>aside{display:none!important}
+.app-page main{display:block!important;grid-template-columns:1fr!important;min-height:0!important;height:auto!important}
+.app-page main>section{min-height:0!important;height:auto!important;width:100%!important}
+.app-page main section[aria-label="Гуфтугӯи фаъол"]{min-height:70vh!important}
+.app-page footer{position:sticky!important;bottom:0!important}
+.app-page main section[aria-label="Тафсилоти профил ва танзимот"]{padding:16px!important}
+}
+</style></head><body class="bg-light-surface text-light-on-surface font-body antialiased">
+<nav id="global-nav" aria-label="Навигатсия"><button data-page="chats" class="active">💬 Чатҳо</button><button data-page="channels">📢 Каналҳо</button><button data-page="settings">⚙️ Танзимот</button><button id="winter-toggle" type="button">❄️ Зимистон</button></nav>
+<section class="app-page" id="page-chats" data-page="chats" >
+<div class="min-h-[1024px] w-full grid grid-cols-[80px_1fr]" data-stitch-vh="min-h-[1024px]===min-h-screen">
+<!-- Left Folder Rail (Shared App Shell) -->
+<aside class="sticky top-0 min-h-[1024px] bg-light-surface-container-low border-r border-light-outline-variant/60 flex flex-col items-center justify-between py-gutter-lg z-20" data-stitch-vh="min-h-[1024px]===min-h-screen">
+<div class="flex flex-col items-center gap-gutter-lg w-full px-gutter-sm">
+<a aria-label="Телеграм Аэро" class="inline-flex items-center justify-center w-11 h-11 rounded-full bg-light-primary text-light-on-primary shadow-sm hover:bg-accent transition-colors duration-state-change" data-page="chats" href="#chats">
+<span class="material-symbols-outlined text-[22px]" style="font-variation-settings: 'FILL' 1;">send</span>
+</a>
+<nav aria-label="Папкаҳои чат" class="flex flex-col items-center gap-gutter-sm w-full">
+<a class="relative flex flex-col items-center justify-center gap-1 w-full py-gutter-sm rounded-md bg-light-secondary-container text-light-on-secondary-container transition-colors duration-state-change" data-page="chats" href="#chats">
+<span class="material-symbols-outlined text-[22px]" style="font-variation-settings: 'FILL' 1;">forum</span>
+<span class="font-label text-label-sm" data-design-text-token="label-sm">Ҳама</span>
+<span class="absolute top-1 right-1 inline-flex items-center justify-center min-w-5 h-5 px-1 rounded-full bg-light-primary text-light-on-primary tabular-nums" data-component-id="badge-numeric" data-component-type="badge" data-component-variant="numeric">
+<span class="font-label text-label-sm" data-design-text-token="label-sm">14</span>
+</span>
+</a>
+<a class="flex flex-col items-center justify-center gap-1 w-full py-gutter-sm rounded-md text-light-on-surface-variant hover:bg-light-surface-container-high transition-colors duration-state-change" data-page="chats" href="#chats">
+<span class="material-symbols-outlined text-[22px]">person</span>
+<span class="font-label text-label-sm" data-design-text-token="label-sm">Шахсӣ</span>
+</a>
+<a class="relative flex flex-col items-center justify-center gap-1 w-full py-gutter-sm rounded-md text-light-on-surface-variant hover:bg-light-surface-container-high transition-colors duration-state-change" data-page="channels" href="#channels">
+<span class="material-symbols-outlined text-[22px]">campaign</span>
+<span class="font-label text-label-sm" data-design-text-token="label-sm">Каналҳо</span>
+<span class="absolute top-1 right-1 inline-flex items-center justify-center min-w-5 h-5 px-1 rounded-full bg-light-surface-container-highest text-light-on-surface tabular-nums">
+<span class="font-label text-label-sm" data-design-text-token="label-sm">5</span>
+</span>
+</a>
+<a class="flex flex-col items-center justify-center gap-1 w-full py-gutter-sm rounded-md text-light-on-surface-variant hover:bg-light-surface-container-high transition-colors duration-state-change" data-page="settings" href="#settings">
+<span class="material-symbols-outlined text-[22px]">settings</span>
+<span class="font-label text-label-sm" data-design-text-token="label-sm">Танзимот</span>
+</a>
+</nav>
+</div>
+<a aria-label="Профили Фарҳод Каримов" class="relative block" data-page="settings" href="#settings">
+<div aria-label="Фарҳод Каримов" class="w-10 h-10 rounded-full overflow-hidden ring-2 ring-light-primary/30" role="img">
+<img alt="Фарҳод Каримов" class="w-full h-full object-cover" src="https://lh3.googleusercontent.com/aida/ALJJyrD7Y2Tw-Yl_GIC5y1vgRd_oQ_yZPhxMuYkd0Eg2n5SfIGRiLK6ATstTYYWG3ldTI4fTYV7nET5OqUytbNDRiMOFhFfVs1chGXf2bppnNZdk8DcxYK2LyDOLkheF8a3UEs1duWGCXo2Zv97L2uc_vc3KmahX6hnVvncL878Pk3PA_IObXEpwq6j0jE6UcFZ_TGRSTJp8I00RF2JRbO9sUdDAmBBiryvJJNyCirJc7Fp-qXYIx2RPXq8"/>
+</div>
+<span aria-label="Онлайн" class="absolute bottom-0 right-0 w-3 h-3 rounded-full bg-online ring-2 ring-light-surface-container-low" data-component-id="badge-dot" data-component-type="badge" data-component-variant="dot" role="status"></span>
+</a>
+</aside>
+<!-- Main 3-Pane Telegram Workspace -->
+<main class="grid grid-cols-[330px_1fr] xl:grid-cols-[340px_1fr_300px] min-h-[1024px]" data-stitch-vh="min-h-[1024px]===min-h-screen">
+<!-- Chat List & Stories Column -->
+<section aria-label="Рӯйхати чатҳо" class="bg-light-surface-container-lowest border-r border-light-outline-variant/60 flex flex-col min-h-[1024px]" data-stitch-vh="min-h-[1024px]===min-h-screen">
+<!-- Search & Compose Header -->
+<header class="sticky top-0 bg-light-surface-container-lowest/95 px-gutter-lg py-gutter-md flex items-center gap-gutter-sm border-b border-light-outline-variant/40 z-10">
+<label class="relative flex items-center flex-1" data-component-id="input-field-icon" data-component-type="input-field" data-component-variant="with-icon">
+<span class="sr-only font-label text-label-md" data-design-text-token="label-md">Ҷустуҷӯ</span>
+<span aria-hidden="true" class="material-symbols-outlined text-[18px] text-light-on-surface-variant absolute left-3 pointer-events-none">search</span>
+<input class="w-full pl-9 pr-3 py-gutter-sm rounded-full bg-light-surface-container border border-transparent font-body text-body-md text-light-on-surface placeholder:text-light-on-surface-variant focus:outline-none focus:bg-light-surface-container-lowest focus:border-accent focus:ring-2 focus:ring-accent/20" placeholder="Ҷустуҷӯ..." type="search"/>
+</label>
+<button aria-label="Паёми нав" class="inline-flex items-center justify-center w-10 h-10 rounded-full text-light-on-surface-variant hover:bg-light-surface-container-high hover:text-light-on-surface transition-colors duration-state-change shrink-0" data-component-id="button-icon" data-component-type="button" data-component-variant="icon" type="button">
+<span class="material-symbols-outlined text-[20px]">edit_square</span>
+</button>
+</header>
+<!-- Stories Strip -->
+<div class="px-gutter-lg py-gutter-md border-b border-light-outline-variant/40">
+<div class="flex items-center justify-between mb-gutter-sm">
+<span class="font-label text-label-md text-light-on-surface-variant" data-design-text-token="label-md">Сторисҳо</span>
+<a class="font-label text-label-sm text-light-primary hover:text-accent" data-design-text-token="label-sm" data-page="channels" href="#channels">Ҳама</a>
+</div>
+<div class="grid grid-cols-4 gap-gutter-sm">
+<button class="flex flex-col items-center gap-1 group" type="button">
+<div class="relative p-0.5 rounded-full ring-2 ring-light-outline-variant">
+<img alt="Шумо" class="w-11 h-11 rounded-full object-cover" src="https://lh3.googleusercontent.com/aida/ALJJyrD7Y2Tw-Yl_GIC5y1vgRd_oQ_yZPhxMuYkd0Eg2n5SfIGRiLK6ATstTYYWG3ldTI4fTYV7nET5OqUytbNDRiMOFhFfVs1chGXf2bppnNZdk8DcxYK2LyDOLkheF8a3UEs1duWGCXo2Zv97L2uc_vc3KmahX6hnVvncL878Pk3PA_IObXEpwq6j0jE6UcFZ_TGRSTJp8I00RF2JRbO9sUdDAmBBiryvJJNyCirJc7Fp-qXYIx2RPXq8"/>
+<span class="absolute -bottom-0.5 -right-0.5 w-4 h-4 rounded-full bg-light-primary text-light-on-primary flex items-center justify-center ring-2 ring-light-surface-container-lowest">
+<span class="material-symbols-outlined text-[12px]">add</span>
+</span>
+</div>
+<span class="font-label text-label-sm text-light-on-surface-variant" data-design-text-token="label-sm">Шумо</span>
+</button>
+<button class="flex flex-col items-center gap-1 group" type="button">
+<div class="p-0.5 rounded-full ring-2 ring-accent">
+<img alt="Малика" class="w-11 h-11 rounded-full object-cover" src="https://lh3.googleusercontent.com/aida/ALJJyrBxrz0dqtlnJ5q98W_77Fqhlm91fJJ2itgmckeNIqjm34bpwA5_QGojv6vOmTdwZLh2baF-qYsDE_umn7F1WP0NeCGVU75cbm5Arql1Sf9a0m8qxfncWt82_suDtBR53lPbJ-vZhL8L9nN5VYfvgbe0PkTq4HVEGNxNCxEADkh3XEGmi0A9IaeO_p-tomUy6dN6xg1cf-Ih8ogn5oj8TC3TS5ODABi0-DjkP09Y_BMOEU3FIRS-LHU"/>
+</div>
+<span class="font-label text-label-sm text-light-on-surface" data-design-text-token="label-sm">Малика</span>
+</button>
+<button class="flex flex-col items-center gap-1 group" type="button">
+<div class="p-0.5 rounded-full ring-2 ring-accent">
+<img alt="Рустам" class="w-11 h-11 rounded-full object-cover" src="https://lh3.googleusercontent.com/aida/ALJJyrA3Xmf3pHA8A7pltb-6vj_gvNJYinNJ3tbEWQSiRCQg-m5fPBoht_lSEkUgjr7eGcKCEjfDjfsccwiX5OKwWf6DzRLoWygQ44_ICWtP1UMlq6TKDecHboP9lAD0PZ7_fGgv0VL65HRwsufeeeDb2UaVcUYOvRSQ-8LrHdWy1YNDOgooIg6Z7130_2qzYwbxrRGQAQPTK2jizcq_2K52Ozerm9GRedHfF6YbQiK6h7zpptVc_ltFQpzz"/>
+</div>
+<span class="font-label text-label-sm text-light-on-surface" data-design-text-token="label-sm">Рустам</span>
+</button>
+<button class="flex flex-col items-center gap-1 group" type="button">
+<div class="p-0.5 rounded-full ring-2 ring-online">
+<img alt="Зарина" class="w-11 h-11 rounded-full object-cover" src="https://lh3.googleusercontent.com/aida/ALJJyrAImETiNpVIcy6-i_4Hpthp-7C43q3Uxe6IZCxvWfiy7_fKb7C3r11ExqItRIyvvPXv3VY7SioJm9Tc0AKxDL8q2H869g-Lu0B9Hd-onSejTqyczfeH57BWAMywCGjwPUnlslp8nJGA9SRPUS6PrRI0Aae_o2ssOHitPztFM8u4IjEozHtmPM_brD3L9lTA8-vopYfsvRdSz5BfO4u09fED_MWpD7hI4qaW0yC5EcBKkw7EPfZcj6c"/>
+</div>
+<span class="font-label text-label-sm text-light-on-surface" data-design-text-token="label-sm">Зарина</span>
+</button>
+</div>
+</div>
+<!-- Chat List Rows -->
+<div class="flex-1 flex flex-col p-gutter-sm gap-gutter-xs">
+<!-- Active Chat: Malika -->
+<a class="flex items-center gap-gutter-md p-gutter-sm rounded-md bg-light-secondary-container/70 transition-colors duration-state-change" data-action="noop" href="#">
+<div class="relative shrink-0">
+<div class="w-12 h-12 rounded-full overflow-hidden" data-component-id="avatar-image" data-component-type="avatar" data-component-variant="image">
+<img alt="Малика Сафарова" class="w-full h-full object-cover" src="https://lh3.googleusercontent.com/aida/ALJJyrBxrz0dqtlnJ5q98W_77Fqhlm91fJJ2itgmckeNIqjm34bpwA5_QGojv6vOmTdwZLh2baF-qYsDE_umn7F1WP0NeCGVU75cbm5Arql1Sf9a0m8qxfncWt82_suDtBR53lPbJ-vZhL8L9nN5VYfvgbe0PkTq4HVEGNxNCxEADkh3XEGmi0A9IaeO_p-tomUy6dN6xg1cf-Ih8ogn5oj8TC3TS5ODABi0-DjkP09Y_BMOEU3FIRS-LHU"/>
+</div>
+<span class="absolute bottom-0 right-0 w-3 h-3 rounded-full bg-online ring-2 ring-light-surface-container-lowest" data-component-id="badge-dot" data-component-type="badge" data-component-variant="dot"></span>
+</div>
+<div class="flex-1 min-w-0">
+<div class="flex items-center justify-between gap-gutter-xs">
+<span class="font-title text-title-md text-light-on-secondary-container" data-design-text-token="title-md">Малика Сафарова</span>
+<span class="font-label text-label-sm text-light-primary tabular-nums" data-design-text-token="label-sm">14:28</span>
+</div>
+<div class="flex items-center justify-between gap-gutter-xs mt-0.5">
+<p class="font-body text-body-sm text-light-on-secondary-container/90 line-clamp-1" data-design-text-token="body-sm">Супер! Отличная работа, вечером...</p>
+<span class="material-symbols-outlined text-[16px] text-light-primary shrink-0">push_pin</span>
+</div>
+</div>
+</a>
+<!-- Chat 2: Rustam -->
+<a class="flex items-center gap-gutter-md p-gutter-sm rounded-md hover:bg-light-surface-container-low transition-colors duration-state-change" data-action="noop" href="#">
+<div class="relative shrink-0">
+<div class="w-12 h-12 rounded-full overflow-hidden" data-component-id="avatar-image" data-component-type="avatar" data-component-variant="image">
+<img alt="Рустам UI/UX" class="w-full h-full object-cover" src="https://lh3.googleusercontent.com/aida/ALJJyrA3Xmf3pHA8A7pltb-6vj_gvNJYinNJ3tbEWQSiRCQg-m5fPBoht_lSEkUgjr7eGcKCEjfDjfsccwiX5OKwWf6DzRLoWygQ44_ICWtP1UMlq6TKDecHboP9lAD0PZ7_fGgv0VL65HRwsufeeeDb2UaVcUYOvRSQ-8LrHdWy1YNDOgooIg6Z7130_2qzYwbxrRGQAQPTK2jizcq_2K52Ozerm9GRedHfF6YbQiK6h7zpptVc_ltFQpzz"/>
+</div>
+</div>
+<div class="flex-1 min-w-0">
+<div class="flex items-center justify-between gap-gutter-xs">
+<span class="font-title text-title-md text-light-on-surface" data-design-text-token="title-md">Рустам • UI/UX</span>
+<span class="font-label text-label-sm text-light-on-surface-variant tabular-nums" data-design-text-token="label-sm">13:52</span>
+</div>
+<div class="flex items-center justify-between gap-gutter-xs mt-0.5">
+<p class="font-body text-body-sm text-light-primary line-clamp-1" data-design-text-token="body-sm">менависад...</p>
+<span class="inline-flex items-center justify-center min-w-5 h-5 px-1.5 rounded-full bg-light-primary text-light-on-primary tabular-nums" data-component-id="badge-numeric" data-component-type="badge" data-component-variant="numeric">
+<span class="font-label text-label-sm" data-design-text-token="label-sm">2</span>
+</span>
+</div>
+</div>
+</a>
+<!-- Chat 3: Dushanbe Tech Channel -->
+<a class="flex items-center gap-gutter-md p-gutter-sm rounded-md hover:bg-light-surface-container-low transition-colors duration-state-change" data-page="channels" href="#channels">
+<div class="w-12 h-12 rounded-full bg-light-primary flex items-center justify-center text-light-on-primary font-headline text-title-lg shrink-0">
+              DT
+            </div>
+<div class="flex-1 min-w-0">
+<div class="flex items-center justify-between gap-gutter-xs">
+<div class="flex items-center gap-1">
+<span class="font-title text-title-md text-light-on-surface" data-design-text-token="title-md">Dushanbe Tech</span>
+<span class="material-symbols-outlined text-[15px] text-light-primary" style="font-variation-settings: 'FILL' 1;">verified</span>
+</div>
+<span class="font-label text-label-sm text-light-on-surface-variant tabular-nums" data-design-text-token="label-sm">12:15</span>
+</div>
+<div class="flex items-center justify-between gap-gutter-xs mt-0.5">
+<p class="font-body text-body-sm text-light-on-surface-variant line-clamp-1" data-design-text-token="body-sm">Насли нави интерфейси веб...</p>
+<span class="inline-flex items-center justify-center min-w-6 h-5 px-1.5 rounded-full bg-light-surface-container-highest text-light-on-surface tabular-nums">
+<span class="font-label text-label-sm" data-design-text-token="label-sm">12</span>
+</span>
+</div>
+</div>
+</a>
+<!-- Chat 4: Project Group -->
+<a class="flex items-center gap-gutter-md p-gutter-sm rounded-md hover:bg-light-surface-container-low transition-colors duration-state-change" data-action="noop" href="#">
+<div class="w-12 h-12 rounded-full bg-light-tertiary-container flex items-center justify-center text-light-on-tertiary-container font-headline text-title-lg shrink-0">
+              ГЛ
+            </div>
+<div class="flex-1 min-w-0">
+<div class="flex items-center justify-between gap-gutter-xs">
+<span class="font-title text-title-md text-light-on-surface" data-design-text-token="title-md">Гурӯҳи Лоиҳа</span>
+<span class="font-label text-label-sm text-light-on-surface-variant tabular-nums" data-design-text-token="label-sm">11:40</span>
+</div>
+<div class="flex items-center justify-between gap-gutter-xs mt-0.5">
+<p class="font-body text-body-sm text-light-on-surface-variant line-clamp-1" data-design-text-token="body-sm">Алишер: Соати 16:00 вомехӯрем</p>
+<span class="material-symbols-outlined text-[16px] text-light-primary shrink-0">done_all</span>
+</div>
+</div>
+</a>
+<!-- Chat 5: Zarina -->
+<a class="flex items-center gap-gutter-md p-gutter-sm rounded-md hover:bg-light-surface-container-low transition-colors duration-state-change" data-action="noop" href="#">
+<div class="relative shrink-0">
+<div class="w-12 h-12 rounded-full overflow-hidden" data-component-id="avatar-image" data-component-type="avatar" data-component-variant="image">
+<img alt="Зарина Назарова" class="w-full h-full object-cover" src="https://lh3.googleusercontent.com/aida/ALJJyrAImETiNpVIcy6-i_4Hpthp-7C43q3Uxe6IZCxvWfiy7_fKb7C3r11ExqItRIyvvPXv3VY7SioJm9Tc0AKxDL8q2H869g-Lu0B9Hd-onSejTqyczfeH57BWAMywCGjwPUnlslp8nJGA9SRPUS6PrRI0Aae_o2ssOHitPztFM8u4IjEozHtmPM_brD3L9lTA8-vopYfsvRdSz5BfO4u09fED_MWpD7hI4qaW0yC5EcBKkw7EPfZcj6c"/>
+</div>
+<span class="absolute bottom-0 right-0 w-3 h-3 rounded-full bg-online ring-2 ring-light-surface-container-lowest" data-component-id="badge-dot" data-component-type="badge" data-component-variant="dot"></span>
+</div>
+<div class="flex-1 min-w-0">
+<div class="flex items-center justify-between gap-gutter-xs">
+<span class="font-title text-title-md text-light-on-surface" data-design-text-token="title-md">Зарина Назарова</span>
+<span class="font-label text-label-sm text-light-on-surface-variant tabular-nums" data-design-text-token="label-sm">Дирӯз</span>
+</div>
+<div class="flex items-center justify-between gap-gutter-xs mt-0.5">
+<p class="font-body text-body-sm text-light-on-surface-variant line-clamp-1" data-design-text-token="body-sm">Паёми овозӣ • 0:24</p>
+</div>
+</div>
+</a>
+<!-- Chat 6: Saved Messages -->
+<a class="flex items-center gap-gutter-md p-gutter-sm rounded-md hover:bg-light-surface-container-low transition-colors duration-state-change" data-action="noop" href="#">
+<div class="w-12 h-12 rounded-full bg-light-primary flex items-center justify-center text-light-on-primary shrink-0">
+<span class="material-symbols-outlined text-[22px]" style="font-variation-settings: 'FILL' 1;">bookmark</span>
+</div>
+<div class="flex-1 min-w-0">
+<div class="flex items-center justify-between gap-gutter-xs">
+<span class="font-title text-title-md text-light-on-surface" data-design-text-token="title-md">Захираҳо</span>
+<span class="font-label text-label-sm text-light-on-surface-variant tabular-nums" data-design-text-token="label-sm">Душанбе</span>
+</div>
+<div class="flex items-center justify-between gap-gutter-xs mt-0.5">
+<p class="font-body text-body-sm text-light-on-surface-variant line-clamp-1" data-design-text-token="body-sm">Рӯйхати корҳо барои ин ҳафта</p>
+</div>
+</div>
+</a>
+</div>
+</section>
+<!-- Active Chat Conversation Canvas -->
+<section aria-label="Гуфтугӯи фаъол" class="bg-chat-canvas chat-pattern flex flex-col justify-between min-h-[1024px] relative" data-stitch-vh="min-h-[1024px]===min-h-screen">
+<!-- Sticky Chat Header -->
+<header class="sticky top-0 bg-light-surface-container-lowest/95 border-b border-light-outline-variant/60 px-gutter-xl py-gutter-md flex items-center justify-between z-10">
+<div class="flex items-center gap-gutter-md">
+<div class="relative shrink-0">
+<img alt="Малика Сафарова" class="w-10 h-10 rounded-full object-cover" src="https://lh3.googleusercontent.com/aida/ALJJyrBxrz0dqtlnJ5q98W_77Fqhlm91fJJ2itgmckeNIqjm34bpwA5_QGojv6vOmTdwZLh2baF-qYsDE_umn7F1WP0NeCGVU75cbm5Arql1Sf9a0m8qxfncWt82_suDtBR53lPbJ-vZhL8L9nN5VYfvgbe0PkTq4HVEGNxNCxEADkh3XEGmi0A9IaeO_p-tomUy6dN6xg1cf-Ih8ogn5oj8TC3TS5ODABi0-DjkP09Y_BMOEU3FIRS-LHU"/>
+<span class="absolute bottom-0 right-0 w-2.5 h-2.5 rounded-full bg-online ring-2 ring-light-surface-container-lowest"></span>
+</div>
+<div class="flex flex-col">
+<h1 class="font-title text-title-lg text-light-on-surface leading-tight" data-design-text-token="title-lg">Малика Сафарова</h1>
+<span class="font-label text-label-sm text-light-primary" data-design-text-token="label-sm">онлайн</span>
+</div>
+</div>
+<div class="flex items-center gap-gutter-xs">
+<button aria-label="Занги овозӣ" class="inline-flex items-center justify-center w-10 h-10 rounded-full text-light-on-surface-variant hover:bg-light-surface-container-high hover:text-light-on-surface transition-colors duration-state-change" data-component-id="button-icon" data-component-type="button" data-component-variant="icon" type="button">
+<span class="material-symbols-outlined text-[20px]">call</span>
+</button>
+<button aria-label="Видеозанг" class="inline-flex items-center justify-center w-10 h-10 rounded-full text-light-on-surface-variant hover:bg-light-surface-container-high hover:text-light-on-surface transition-colors duration-state-change" data-component-id="button-icon" data-component-type="button" data-component-variant="icon" type="button">
+<span class="material-symbols-outlined text-[20px]">videocam</span>
+</button>
+<button aria-label="Ҷустуҷӯ дар чат" class="inline-flex items-center justify-center w-10 h-10 rounded-full text-light-on-surface-variant hover:bg-light-surface-container-high hover:text-light-on-surface transition-colors duration-state-change" data-component-id="button-icon" data-component-type="button" data-component-variant="icon" type="button">
+<span class="material-symbols-outlined text-[20px]">search</span>
+</button>
+<button aria-label="Маълумоти чат" class="inline-flex items-center justify-center w-10 h-10 rounded-full bg-light-secondary-container text-light-on-secondary-container transition-colors duration-state-change" type="button">
+<span class="material-symbols-outlined text-[20px]">dock_to_right</span>
+</button>
+</div>
+</header>
+<!-- Message Stream -->
+<div class="flex-1 px-gutter-xl py-gutter-lg flex flex-col gap-gutter-md max-w-3xl w-full mx-auto">
+<!-- Date Pill -->
+<div class="flex justify-center my-gutter-xs">
+<span class="px-gutter-md py-1 rounded-full bg-light-surface-container-lowest/95 text-light-on-surface-variant font-label text-label-md shadow-sm" data-design-text-token="label-md">Имрӯз</span>
+</div>
+<!-- Incoming Text Message -->
+<div class="flex items-end gap-gutter-sm max-w-[78%]">
+<div class="bg-bubble-in text-on-bubble-in rounded-lg rounded-bl-sm px-gutter-lg py-gutter-md shadow-sm">
+<p class="font-body text-body-lg text-pretty" data-design-text-token="body-lg">Салом Фарҳод! Лоиҳаи нави Телеграм чӣ хел пеш рафта истодааст?</p>
+<div class="flex justify-end mt-1">
+<span class="font-label text-label-sm text-light-on-surface-variant tabular-nums" data-design-text-token="label-sm">14:18</span>
+</div>
+</div>
+</div>
+<!-- Outgoing Text Message -->
+<div class="flex items-end justify-end gap-gutter-sm max-w-[78%] self-end">
+<div class="bg-bubble-out text-on-bubble-out rounded-lg rounded-br-sm px-gutter-lg py-gutter-md shadow-sm">
+<p class="font-body text-body-lg text-pretty" data-design-text-token="body-lg">Салом Малика! Ҳамааш олӣ, дизайни навро бо услуби хеле тоза ва замонавӣ сохтем.</p>
+<div class="flex items-center justify-end gap-1 mt-1">
+<span class="font-label text-label-sm text-light-primary tabular-nums" data-design-text-token="label-sm">14:20</span>
+<span class="material-symbols-outlined text-[15px] text-light-primary">done_all</span>
+</div>
+</div>
+</div>
+<!-- Incoming Photo + Reply Quote + Reactions -->
+<div class="flex flex-col items-start gap-1 max-w-[75%]">
+<div class="bg-bubble-in text-on-bubble-in rounded-lg rounded-bl-sm p-gutter-sm shadow-sm">
+<!-- Reply Quote -->
+<div class="border-l-2 border-light-primary pl-gutter-sm py-1 mb-gutter-sm bg-light-surface-container-low rounded-sm">
+<span class="block font-label text-label-md text-light-primary" data-design-text-token="label-md">Фарҳод Каримов</span>
+<span class="block font-body text-body-sm text-light-on-surface-variant line-clamp-1" data-design-text-token="body-sm">дизайни навро бо услуби хеле тоза...</span>
+</div>
+<!-- Shared Photo -->
+<img alt="Қаҳвахона бо манзараи кӯҳҳо" class="w-full h-56 object-cover rounded-md mb-gutter-sm" src="https://lh3.googleusercontent.com/aida/ALJJyrD-o7hLDdW7nImXsSOLCe8tPbFJx-WXesQbJtWBaFJur3XXqJzdua0scQcroJh6TIDVYyf7PoW1SIRXhjVLKnh_G4DkmHbNnOH0WSF8D8HLgePsdivfO8e4dpkdiDjCm_fwj4SkcUKX9SfqUmLnBxCOjl1fYms_97LKyp_x_ID6fzGl--HPZhWTgd9H6O6vvNKkEU26_9rGe_PgtySLSu3p1938LogXQpwpJOQyjhxr0kirILYP1R90QQEnU8Fsdg"/>
+<div class="px-gutter-sm pb-gutter-xs">
+<p class="font-body text-body-lg text-pretty" data-design-text-token="body-lg">Ин аксро аз қаҳвахонаи нав гирифтам, манзараи кӯҳҳо аҷоиб аст!</p>
+<div class="flex items-center justify-between mt-gutter-sm">
+<div class="flex items-center gap-gutter-xs">
+<span class="inline-flex items-center gap-1 px-2 py-0.5 rounded-full bg-light-secondary-container text-light-on-secondary-container font-label text-label-sm tabular-nums">🔥 3</span>
+<span class="inline-flex items-center gap-1 px-2 py-0.5 rounded-full bg-light-surface-container text-light-on-surface-variant font-label text-label-sm tabular-nums">❤️ 2</span>
+</div>
+<span class="font-label text-label-sm text-light-on-surface-variant tabular-nums" data-design-text-token="label-sm">14:24</span>
+</div>
+</div>
+</div>
+</div>
+<!-- Outgoing Voice Message -->
+<div class="flex items-end justify-end gap-gutter-sm max-w-[72%] self-end">
+<div class="bg-bubble-out text-on-bubble-out rounded-lg rounded-br-sm px-gutter-lg py-gutter-md shadow-sm w-72">
+<div class="flex items-center gap-gutter-md">
+<button aria-label="Шунидани паёми овозӣ" class="w-10 h-10 rounded-full bg-light-primary text-light-on-primary flex items-center justify-center shrink-0 hover:bg-accent transition-colors duration-state-change" type="button">
+<span class="material-symbols-outlined text-[22px]" style="font-variation-settings: 'FILL' 1;">play_arrow</span>
+</button>
+<div class="flex-1 flex flex-col gap-1">
+<!-- Crisp Waveform -->
+<div aria-hidden="true" class="flex items-center gap-1 h-6">
+<span class="w-1 h-2 bg-light-primary rounded-full"></span>
+<span class="w-1 h-4 bg-light-primary rounded-full"></span>
+<span class="w-1 h-5 bg-light-primary rounded-full"></span>
+<span class="w-1 h-3 bg-light-primary rounded-full"></span>
+<span class="w-1 h-6 bg-light-primary rounded-full"></span>
+<span class="w-1 h-4 bg-light-primary rounded-full"></span>
+<span class="w-1 h-2 bg-light-primary/35 rounded-full"></span>
+<span class="w-1 h-5 bg-light-primary/35 rounded-full"></span>
+<span class="w-1 h-3 bg-light-primary/35 rounded-full"></span>
+<span class="w-1 h-4 bg-light-primary/35 rounded-full"></span>
+<span class="w-1 h-2 bg-light-primary/35 rounded-full"></span>
+<span class="w-1 h-3 bg-light-primary/35 rounded-full"></span>
+</div>
+<div class="flex items-center justify-between">
+<span class="font-label text-label-sm text-on-bubble-out tabular-nums" data-design-text-token="label-sm">0:18</span>
+<div class="flex items-center gap-1">
+<span class="font-label text-label-sm text-on-bubble-out tabular-nums" data-design-text-token="label-sm">14:26</span>
+<span class="material-symbols-outlined text-[15px] text-light-primary">done_all</span>
+</div>
+</div>
+</div>
+</div>
+</div>
+</div>
+<!-- Incoming Follow-up -->
+<div class="flex items-end gap-gutter-sm max-w-[78%]">
+<div class="bg-bubble-in text-on-bubble-in rounded-lg rounded-bl-sm px-gutter-lg py-gutter-md shadow-sm">
+<p class="font-body text-body-lg text-pretty" data-design-text-token="body-lg">Супер! Отличная работа, вечером обсудим детали на встрече.</p>
+<div class="flex justify-end mt-1">
+<span class="font-label text-label-sm text-light-on-surface-variant tabular-nums" data-design-text-token="label-sm">14:28</span>
+</div>
+</div>
+</div>
+</div>
+<!-- Floating Pill Message Composer -->
+<footer class="sticky bottom-0 px-gutter-xl pb-gutter-lg pt-gutter-sm max-w-3xl w-full mx-auto">
+<div class="bg-light-surface-container-lowest rounded-full shadow-md border border-light-outline-variant/60 px-gutter-md py-gutter-xs flex items-center gap-gutter-sm">
+<button aria-label="Эмодзи ва стикерҳо" class="inline-flex items-center justify-center w-10 h-10 rounded-full text-light-on-surface-variant hover:bg-light-surface-container-high hover:text-light-on-surface transition-colors duration-state-change shrink-0" data-component-id="button-icon" data-component-type="button" data-component-variant="icon" type="button">
+<span class="material-symbols-outlined text-[21px]">sentiment_satisfied</span>
+</button>
+<input aria-label="Паём нависед" class="flex-1 bg-transparent border-none font-body text-body-lg text-light-on-surface placeholder:text-light-on-surface-variant focus:ring-0 px-gutter-xs" placeholder="Паём нависед..." type="text"/>
+<button aria-label="Иловаи файл" class="inline-flex items-center justify-center w-10 h-10 rounded-full text-light-on-surface-variant hover:bg-light-surface-container-high hover:text-light-on-surface transition-colors duration-state-change shrink-0" data-component-id="button-icon" data-component-type="button" data-component-variant="icon" type="button">
+<span class="material-symbols-outlined text-[21px]">attach_file</span>
+</button>
+<button aria-label="Паёми овозӣ" class="inline-flex items-center justify-center w-10 h-10 rounded-full text-light-on-surface-variant hover:bg-light-surface-container-high hover:text-light-on-surface transition-colors duration-state-change shrink-0" data-component-id="button-icon" data-component-type="button" data-component-variant="icon" type="button">
+<span class="material-symbols-outlined text-[21px]">mic</span>
+</button>
+<button aria-label="Фиристодани паём" class="inline-flex items-center justify-center w-10 h-10 rounded-full bg-light-primary text-light-on-primary hover:bg-accent transition-colors duration-state-change shrink-0" type="button">
+<span class="material-symbols-outlined text-[20px]" style="font-variation-settings: 'FILL' 1;">send</span>
+</button>
+</div>
+</footer>
+</section>
+<!-- Right Contextual Chat Info Inspector -->
+<aside aria-label="Маълумоти тамос" class="hidden xl:flex flex-col bg-light-surface-container-lowest border-l border-light-outline-variant/60 min-h-[1024px]" data-stitch-vh="min-h-[1024px]===min-h-screen">
+<header class="px-gutter-lg py-gutter-lg border-b border-light-outline-variant/40 flex items-center justify-between">
+<h2 class="font-title text-title-lg text-light-on-surface" data-design-text-token="title-lg">Маълумот</h2>
+<button aria-label="Пӯшидан" class="inline-flex items-center justify-center w-10 h-10 rounded-full text-light-on-surface-variant hover:bg-light-surface-container-high hover:text-light-on-surface transition-colors duration-state-change" data-component-id="button-icon" data-component-type="button" data-component-variant="icon" type="button">
+<span class="material-symbols-outlined text-[18px]">close</span>
+</button>
+</header>
+<div class="p-gutter-lg flex flex-col items-center text-center border-b border-light-outline-variant/40">
+<img alt="Малика Сафарова" class="w-20 h-20 rounded-full object-cover mb-gutter-md ring-4 ring-light-secondary-container/50" src="https://lh3.googleusercontent.com/aida/ALJJyrBxrz0dqtlnJ5q98W_77Fqhlm91fJJ2itgmckeNIqjm34bpwA5_QGojv6vOmTdwZLh2baF-qYsDE_umn7F1WP0NeCGVU75cbm5Arql1Sf9a0m8qxfncWt82_suDtBR53lPbJ-vZhL8L9nN5VYfvgbe0PkTq4HVEGNxNCxEADkh3XEGmi0A9IaeO_p-tomUy6dN6xg1cf-Ih8ogn5oj8TC3TS5ODABi0-DjkP09Y_BMOEU3FIRS-LHU"/>
+<h3 class="font-headline text-headline-md text-light-on-surface" data-design-text-token="headline-md">Малика Сафарова</h3>
+<span class="font-label text-label-sm text-light-primary mt-0.5" data-design-text-token="label-sm">онлайн</span>
+<div class="grid grid-cols-3 gap-gutter-sm w-full mt-gutter-lg">
+<button class="flex flex-col items-center gap-1 py-gutter-sm rounded-md bg-light-surface-container-low hover:bg-light-surface-container transition-colors duration-state-change" type="button">
+<span class="material-symbols-outlined text-[20px] text-light-primary">call</span>
+<span class="font-label text-label-sm text-light-on-surface-variant" data-design-text-token="label-sm">Занг</span>
+</button>
+<button class="flex flex-col items-center gap-1 py-gutter-sm rounded-md bg-light-surface-container-low hover:bg-light-surface-container transition-colors duration-state-change" type="button">
+<span class="material-symbols-outlined text-[20px] text-light-primary">videocam</span>
+<span class="font-label text-label-sm text-light-on-surface-variant" data-design-text-token="label-sm">Видео</span>
+</button>
+<button class="flex flex-col items-center gap-1 py-gutter-sm rounded-md bg-light-surface-container-low hover:bg-light-surface-container transition-colors duration-state-change" type="button">
+<span class="material-symbols-outlined text-[20px] text-light-primary">notifications_off</span>
+<span class="font-label text-label-sm text-light-on-surface-variant" data-design-text-token="label-sm">Бесадо</span>
+</button>
+</div>
+</div>
+<div class="p-gutter-lg flex flex-col gap-gutter-lg border-b border-light-outline-variant/40">
+<div class="flex flex-col gap-0.5">
+<span class="font-mono text-mono-sm text-light-on-surface tabular-nums" data-design-text-token="mono-sm">+992 93 512 4480</span>
+<span class="font-label text-label-sm text-light-on-surface-variant" data-design-text-token="label-sm">Рақами телефон</span>
+</div>
+<div class="flex flex-col gap-0.5">
+<span class="font-body text-body-md text-light-primary" data-design-text-token="body-md">@malika_design</span>
+<span class="font-label text-label-sm text-light-on-surface-variant" data-design-text-token="label-sm">Номи корбар</span>
+</div>
+<div class="flex flex-col gap-0.5">
+<span class="font-body text-body-md text-light-on-surface" data-design-text-token="body-md">Product Designer • Душанбе</span>
+<span class="font-label text-label-sm text-light-on-surface-variant" data-design-text-token="label-sm">Дар бораи худ</span>
+</div>
+</div>
+<div class="p-gutter-lg flex flex-col gap-gutter-md">
+<div class="flex items-center justify-between">
+<span class="font-label text-label-lg text-light-on-surface" data-design-text-token="label-lg">Медиаи муштарак</span>
+<span class="font-label text-label-sm text-light-primary tabular-nums" data-design-text-token="label-sm">18 акс</span>
+</div>
+<div class="grid grid-cols-3 gap-gutter-xs">
+<img alt="Акс 1" class="w-full h-20 object-cover rounded-sm" src="https://lh3.googleusercontent.com/aida/ALJJyrD-o7hLDdW7nImXsSOLCe8tPbFJx-WXesQbJtWBaFJur3XXqJzdua0scQcroJh6TIDVYyf7PoW1SIRXhjVLKnh_G4DkmHbNnOH0WSF8D8HLgePsdivfO8e4dpkdiDjCm_fwj4SkcUKX9SfqUmLnBxCOjl1fYms_97LKyp_x_ID6fzGl--HPZhWTgd9H6O6vvNKkEU26_9rGe_PgtySLSu3p1938LogXQpwpJOQyjhxr0kirILYP1R90QQEnU8Fsdg"/>
+<img alt="Акс 2" class="w-full h-20 object-cover rounded-sm" src="https://lh3.googleusercontent.com/aida/ALJJyrCX70SHLeOwGF_i4IP04-f_3yLFVvJXnK4S9BYXfJMlfrs3xZiRhbahxH5dAlkagbaOCA9mBfJji3JJcRCYuhtTJ6Ljz0xB4PphwpFVIXfv12lLe84R93hqvc3QD9Qrz_Go-idF2S66UzeUtpNqZcsrTGO8dtL6TRRE38qYxpQZAJQX2i0laZkQ51Prap7lGlpKx6it1MtSneqmxfXGEaDexPw9wCbqhPQ2RBl24L5qx1OiUUM6HUSCvYzyjAQ"/>
+<img alt="Акс 3" class="w-full h-20 object-cover rounded-sm" src="https://lh3.googleusercontent.com/aida/ALJJyrBxrz0dqtlnJ5q98W_77Fqhlm91fJJ2itgmckeNIqjm34bpwA5_QGojv6vOmTdwZLh2baF-qYsDE_umn7F1WP0NeCGVU75cbm5Arql1Sf9a0m8qxfncWt82_suDtBR53lPbJ-vZhL8L9nN5VYfvgbe0PkTq4HVEGNxNCxEADkh3XEGmi0A9IaeO_p-tomUy6dN6xg1cf-Ih8ogn5oj8TC3TS5ODABi0-DjkP09Y_BMOEU3FIRS-LHU"/>
+</div>
+</div>
+</aside>
+</main>
+</div>
+</section><section class="app-page" id="page-channels" data-page="channels" >
+<div class="min-h-[1024px] w-full grid grid-cols-[80px_1fr]" data-stitch-vh="min-h-[1024px]===min-h-screen">
+<!-- Left Folder Rail (Shared App Shell) -->
+<aside class="sticky top-0 min-h-[1024px] bg-light-surface-container-low border-r border-light-outline-variant/60 flex flex-col items-center justify-between py-gutter-lg z-20" data-stitch-vh="min-h-[1024px]===min-h-screen">
+<div class="flex flex-col items-center gap-gutter-lg w-full px-gutter-sm">
+<a aria-label="Телеграм Аэро" class="inline-flex items-center justify-center w-11 h-11 rounded-full bg-light-primary text-light-on-primary shadow-sm hover:bg-accent transition-colors duration-state-change" data-page="chats" href="#chats">
+<span class="material-symbols-outlined text-[22px]" style="font-variation-settings: 'FILL' 1;">send</span>
+</a>
+<nav aria-label="Папкаҳои чат" class="flex flex-col items-center gap-gutter-sm w-full">
+<a class="relative flex flex-col items-center justify-center gap-1 w-full py-gutter-sm rounded-md text-light-on-surface-variant hover:bg-light-surface-container-high transition-colors duration-state-change" data-page="chats" href="#chats">
+<span class="material-symbols-outlined text-[22px]">forum</span>
+<span class="font-label text-label-sm" data-design-text-token="label-sm">Ҳама</span>
+<span class="absolute top-1 right-1 inline-flex items-center justify-center min-w-5 h-5 px-1 rounded-full bg-light-primary text-light-on-primary tabular-nums" data-component-id="badge-numeric" data-component-type="badge" data-component-variant="numeric">
+<span class="font-label text-label-sm" data-design-text-token="label-sm">14</span>
+</span>
+</a>
+<a class="flex flex-col items-center justify-center gap-1 w-full py-gutter-sm rounded-md text-light-on-surface-variant hover:bg-light-surface-container-high transition-colors duration-state-change" data-page="chats" href="#chats">
+<span class="material-symbols-outlined text-[22px]">person</span>
+<span class="font-label text-label-sm" data-design-text-token="label-sm">Шахсӣ</span>
+</a>
+<a class="relative flex flex-col items-center justify-center gap-1 w-full py-gutter-sm rounded-md bg-light-secondary-container text-light-on-secondary-container transition-colors duration-state-change" data-page="channels" href="#channels">
+<span class="material-symbols-outlined text-[22px]" style="font-variation-settings: 'FILL' 1;">campaign</span>
+<span class="font-label text-label-sm" data-design-text-token="label-sm">Каналҳо</span>
+<span class="absolute top-1 right-1 inline-flex items-center justify-center min-w-5 h-5 px-1 rounded-full bg-light-primary text-light-on-primary tabular-nums" data-component-id="badge-numeric" data-component-type="badge" data-component-variant="numeric">
+<span class="font-label text-label-sm" data-design-text-token="label-sm">5</span>
+</span>
+</a>
+<a class="flex flex-col items-center justify-center gap-1 w-full py-gutter-sm rounded-md text-light-on-surface-variant hover:bg-light-surface-container-high transition-colors duration-state-change" data-page="settings" href="#settings">
+<span class="material-symbols-outlined text-[22px]">settings</span>
+<span class="font-label text-label-sm" data-design-text-token="label-sm">Танзимот</span>
+</a>
+</nav>
+</div>
+<a aria-label="Профили Фарҳод Каримов" class="relative block" data-page="settings" href="#settings">
+<div aria-label="Фарҳод Каримов" class="w-10 h-10 rounded-full overflow-hidden ring-2 ring-light-primary/30" role="img">
+<img alt="Фарҳод Каримов" class="w-full h-full object-cover" src="https://lh3.googleusercontent.com/aida/ALJJyrD7Y2Tw-Yl_GIC5y1vgRd_oQ_yZPhxMuYkd0Eg2n5SfIGRiLK6ATstTYYWG3ldTI4fTYV7nET5OqUytbNDRiMOFhFfVs1chGXf2bppnNZdk8DcxYK2LyDOLkheF8a3UEs1duWGCXo2Zv97L2uc_vc3KmahX6hnVvncL878Pk3PA_IObXEpwq6j0jE6UcFZ_TGRSTJp8I00RF2JRbO9sUdDAmBBiryvJJNyCirJc7Fp-qXYIx2RPXq8"/>
+</div>
+<span aria-label="Онлайн" class="absolute bottom-0 right-0 w-3 h-3 rounded-full bg-online ring-2 ring-light-surface-container-low" data-component-id="badge-dot" data-component-type="badge" data-component-variant="dot" role="status"></span>
+</a>
+</aside>
+<!-- Channels & Stories Split Layout -->
+<main class="grid grid-cols-[340px_1fr] min-h-[1024px]" data-stitch-vh="min-h-[1024px]===min-h-screen">
+<!-- Subscribed Channels Column -->
+<section aria-label="Рӯйхати каналҳо" class="bg-light-surface-container-lowest border-r border-light-outline-variant/60 flex flex-col min-h-[1024px]" data-stitch-vh="min-h-[1024px]===min-h-screen">
+<header class="sticky top-0 bg-light-surface-container-lowest/95 px-gutter-lg py-gutter-md flex items-center gap-gutter-sm border-b border-light-outline-variant/40 z-10">
+<label class="relative flex items-center flex-1" data-component-id="input-field-icon" data-component-type="input-field" data-component-variant="with-icon">
+<span class="sr-only font-label text-label-md" data-design-text-token="label-md">Ҷустуҷӯи каналҳо</span>
+<span aria-hidden="true" class="material-symbols-outlined text-[18px] text-light-on-surface-variant absolute left-3 pointer-events-none">search</span>
+<input class="w-full pl-9 pr-3 py-gutter-sm rounded-full bg-light-surface-container border border-transparent font-body text-body-md text-light-on-surface placeholder:text-light-on-surface-variant focus:outline-none focus:bg-light-surface-container-lowest focus:border-accent focus:ring-2 focus:ring-accent/20" placeholder="Ҷустуҷӯи каналҳо..." type="search"/>
+</label>
+</header>
+<div class="p-gutter-sm flex flex-col gap-gutter-xs">
+<!-- Active Channel -->
+<a class="flex items-center gap-gutter-md p-gutter-sm rounded-md bg-light-secondary-container/70" data-action="noop" href="#">
+<div class="w-12 h-12 rounded-full bg-light-primary flex items-center justify-center text-light-on-primary font-headline text-title-lg shrink-0">DT</div>
+<div class="flex-1 min-w-0">
+<div class="flex items-center justify-between gap-gutter-xs">
+<div class="flex items-center gap-1">
+<span class="font-title text-title-md text-light-on-secondary-container" data-design-text-token="title-md">Dushanbe Tech</span>
+<span class="material-symbols-outlined text-[15px] text-light-primary" style="font-variation-settings: 'FILL' 1;">verified</span>
+</div>
+<span class="font-label text-label-sm text-light-primary tabular-nums" data-design-text-token="label-sm">12:15</span>
+</div>
+<p class="font-body text-body-sm text-light-on-secondary-container/90 line-clamp-1 mt-0.5" data-design-text-token="body-sm">Telegram Aero: Насли нави веб...</p>
+</div>
+</a>
+<!-- Channel 2 -->
+<a class="flex items-center gap-gutter-md p-gutter-sm rounded-md hover:bg-light-surface-container-low transition-colors duration-state-change" data-action="noop" href="#">
+<div class="w-12 h-12 rounded-full bg-light-tertiary-container flex items-center justify-center text-light-on-tertiary-container font-headline text-title-lg shrink-0">SN</div>
+<div class="flex-1 min-w-0">
+<div class="flex items-center justify-between gap-gutter-xs">
+<div class="flex items-center gap-1">
+<span class="font-title text-title-md text-light-on-surface" data-design-text-token="title-md">Somon News</span>
+<span class="material-symbols-outlined text-[15px] text-light-primary" style="font-variation-settings: 'FILL' 1;">verified</span>
+</div>
+<span class="font-label text-label-sm text-light-on-surface-variant tabular-nums" data-design-text-token="label-sm">11:04</span>
+</div>
+<div class="flex items-center justify-between gap-gutter-xs mt-0.5">
+<p class="font-body text-body-sm text-light-on-surface-variant line-clamp-1" data-design-text-token="body-sm">Новости технологий и стартапов...</p>
+<span class="inline-flex items-center justify-center min-w-5 h-5 px-1.5 rounded-full bg-light-primary text-light-on-primary tabular-nums" data-component-id="badge-numeric" data-component-type="badge" data-component-variant="numeric">
+<span class="font-label text-label-sm" data-design-text-token="label-sm">4</span>
+</span>
+</div>
+</div>
+</a>
+<!-- Channel 3 -->
+<a class="flex items-center gap-gutter-md p-gutter-sm rounded-md hover:bg-light-surface-container-low transition-colors duration-state-change" data-action="noop" href="#">
+<div class="w-12 h-12 rounded-full bg-light-secondary flex items-center justify-center text-light-on-secondary font-headline text-title-lg shrink-0">TJ</div>
+<div class="flex-1 min-w-0">
+<div class="flex items-center justify-between gap-gutter-xs">
+<span class="font-title text-title-md text-light-on-surface" data-design-text-token="title-md">Tajik IT Community</span>
+<span class="font-label text-label-sm text-light-on-surface-variant tabular-nums" data-design-text-token="label-sm">09:42</span>
+</div>
+<p class="font-body text-body-sm text-light-on-surface-variant line-clamp-1 mt-0.5" data-design-text-token="body-sm">Ҳамоиши таҳиягарон рӯзи шанбе</p>
+</div>
+</a>
+<!-- Channel 4 -->
+<a class="flex items-center gap-gutter-md p-gutter-sm rounded-md hover:bg-light-surface-container-low transition-colors duration-state-change" data-action="noop" href="#">
+<div class="w-12 h-12 rounded-full bg-light-error-container flex items-center justify-center text-light-on-error-container font-headline text-title-lg shrink-0">UI</div>
+<div class="flex-1 min-w-0">
+<div class="flex items-center justify-between gap-gutter-xs">
+<span class="font-title text-title-md text-light-on-surface" data-design-text-token="title-md">Дизайн ва UI/UX</span>
+<span class="font-label text-label-sm text-light-on-surface-variant tabular-nums" data-design-text-token="label-sm">Дирӯз</span>
+</div>
+<p class="font-body text-body-sm text-light-on-surface-variant line-clamp-1 mt-0.5" data-design-text-token="body-sm">Топ-5 фишек дизайна интерфейсов</p>
+</div>
+</a>
+</div>
+</section>
+<!-- Stories Carousel + Active Channel Feed -->
+<section aria-label="Сторисҳо ва нашрияҳои канал" class="bg-chat-canvas flex flex-col min-h-[1024px]" data-stitch-vh="min-h-[1024px]===min-h-screen">
+<!-- Expanded Stories Bar -->
+<div class="bg-light-surface-container-lowest border-b border-light-outline-variant/60 px-gutter-xl py-gutter-lg">
+<div class="flex items-center justify-between mb-gutter-md">
+<h1 class="font-headline text-headline-md text-light-on-surface" data-design-text-token="headline-md">Сторисҳои имрӯз</h1>
+<span class="font-label text-label-md text-light-on-surface-variant tabular-nums" data-design-text-token="label-md">4 навсозӣ</span>
+</div>
+<div class="grid grid-cols-4 gap-gutter-md max-w-3xl">
+<div class="relative h-36 rounded-md overflow-hidden group">
+<img alt="Сториси Малика" class="w-full h-full object-cover group-hover:scale-105 transition-transform duration-surface-enter" src="https://lh3.googleusercontent.com/aida/ALJJyrD-o7hLDdW7nImXsSOLCe8tPbFJx-WXesQbJtWBaFJur3XXqJzdua0scQcroJh6TIDVYyf7PoW1SIRXhjVLKnh_G4DkmHbNnOH0WSF8D8HLgePsdivfO8e4dpkdiDjCm_fwj4SkcUKX9SfqUmLnBxCOjl1fYms_97LKyp_x_ID6fzGl--HPZhWTgd9H6O6vvNKkEU26_9rGe_PgtySLSu3p1938LogXQpwpJOQyjhxr0kirILYP1R90QQEnU8Fsdg"/>
+<img alt="Малика" class="w-8 h-8 rounded-full object-cover ring-2 ring-accent absolute top-2 left-2" src="https://lh3.googleusercontent.com/aida/ALJJyrBxrz0dqtlnJ5q98W_77Fqhlm91fJJ2itgmckeNIqjm34bpwA5_QGojv6vOmTdwZLh2baF-qYsDE_umn7F1WP0NeCGVU75cbm5Arql1Sf9a0m8qxfncWt82_suDtBR53lPbJ-vZhL8L9nN5VYfvgbe0PkTq4HVEGNxNCxEADkh3XEGmi0A9IaeO_p-tomUy6dN6xg1cf-Ih8ogn5oj8TC3TS5ODABi0-DjkP09Y_BMOEU3FIRS-LHU"/>
+<div class="absolute inset-x-0 bottom-0 bg-light-on-surface/80 px-gutter-sm py-gutter-xs">
+<span class="font-label text-label-md text-light-surface" data-design-text-token="label-md">Малика</span>
+</div>
+</div>
+<div class="relative h-36 rounded-md overflow-hidden group">
+<img alt="Сториси Рустам" class="w-full h-full object-cover group-hover:scale-105 transition-transform duration-surface-enter" src="https://lh3.googleusercontent.com/aida/ALJJyrCX70SHLeOwGF_i4IP04-f_3yLFVvJXnK4S9BYXfJMlfrs3xZiRhbahxH5dAlkagbaOCA9mBfJji3JJcRCYuhtTJ6Ljz0xB4PphwpFVIXfv12lLe84R93hqvc3QD9Qrz_Go-idF2S66UzeUtpNqZcsrTGO8dtL6TRRE38qYxpQZAJQX2i0laZkQ51Prap7lGlpKx6it1MtSneqmxfXGEaDexPw9wCbqhPQ2RBl24L5qx1OiUUM6HUSCvYzyjAQ"/>
+<img alt="Рустам" class="w-8 h-8 rounded-full object-cover ring-2 ring-accent absolute top-2 left-2" src="https://lh3.googleusercontent.com/aida/ALJJyrA3Xmf3pHA8A7pltb-6vj_gvNJYinNJ3tbEWQSiRCQg-m5fPBoht_lSEkUgjr7eGcKCEjfDjfsccwiX5OKwWf6DzRLoWygQ44_ICWtP1UMlq6TKDecHboP9lAD0PZ7_fGgv0VL65HRwsufeeeDb2UaVcUYOvRSQ-8LrHdWy1YNDOgooIg6Z7130_2qzYwbxrRGQAQPTK2jizcq_2K52Ozerm9GRedHfF6YbQiK6h7zpptVc_ltFQpzz"/>
+<div class="absolute inset-x-0 bottom-0 bg-light-on-surface/80 px-gutter-sm py-gutter-xs">
+<span class="font-label text-label-md text-light-surface" data-design-text-token="label-md">Рустам</span>
+</div>
+</div>
+<div class="relative h-36 rounded-md overflow-hidden group">
+<img alt="Сториси Зарина" class="w-full h-full object-cover group-hover:scale-105 transition-transform duration-surface-enter" src="https://lh3.googleusercontent.com/aida/ALJJyrAImETiNpVIcy6-i_4Hpthp-7C43q3Uxe6IZCxvWfiy7_fKb7C3r11ExqItRIyvvPXv3VY7SioJm9Tc0AKxDL8q2H869g-Lu0B9Hd-onSejTqyczfeH57BWAMywCGjwPUnlslp8nJGA9SRPUS6PrRI0Aae_o2ssOHitPztFM8u4IjEozHtmPM_brD3L9lTA8-vopYfsvRdSz5BfO4u09fED_MWpD7hI4qaW0yC5EcBKkw7EPfZcj6c"/>
+<img alt="Зарина" class="w-8 h-8 rounded-full object-cover ring-2 ring-online absolute top-2 left-2" src="https://lh3.googleusercontent.com/aida/ALJJyrAImETiNpVIcy6-i_4Hpthp-7C43q3Uxe6IZCxvWfiy7_fKb7C3r11ExqItRIyvvPXv3VY7SioJm9Tc0AKxDL8q2H869g-Lu0B9Hd-onSejTqyczfeH57BWAMywCGjwPUnlslp8nJGA9SRPUS6PrRI0Aae_o2ssOHitPztFM8u4IjEozHtmPM_brD3L9lTA8-vopYfsvRdSz5BfO4u09fED_MWpD7hI4qaW0yC5EcBKkw7EPfZcj6c"/>
+<div class="absolute inset-x-0 bottom-0 bg-light-on-surface/80 px-gutter-sm py-gutter-xs">
+<span class="font-label text-label-md text-light-surface" data-design-text-token="label-md">Зарина</span>
+</div>
+</div>
+<button class="relative h-36 rounded-md overflow-hidden bg-light-surface-container-low border border-dashed border-light-outline-variant flex flex-col items-center justify-center gap-gutter-sm hover:bg-light-surface-container transition-colors duration-state-change" type="button">
+<span class="w-10 h-10 rounded-full bg-light-primary text-light-on-primary flex items-center justify-center">
+<span class="material-symbols-outlined text-[22px]">add</span>
+</span>
+<span class="font-label text-label-md text-light-on-surface-variant" data-design-text-token="label-md">Сториси шумо</span>
+</button>
+</div>
+</div>
+<!-- Channel Header & Feed -->
+<div class="px-gutter-xl py-gutter-lg flex flex-col gap-gutter-lg max-w-3xl w-full">
+<div class="bg-light-surface-container-lowest rounded-lg p-gutter-lg border border-light-outline-variant/60 flex items-center justify-between">
+<div class="flex items-center gap-gutter-md">
+<div class="w-12 h-12 rounded-full bg-light-primary flex items-center justify-center text-light-on-primary font-headline text-title-lg">DT</div>
+<div>
+<div class="flex items-center gap-1">
+<h2 class="font-title text-title-lg text-light-on-surface" data-design-text-token="title-lg">Dushanbe Tech</h2>
+<span class="material-symbols-outlined text-[16px] text-light-primary" style="font-variation-settings: 'FILL' 1;">verified</span>
+</div>
+<span class="font-body text-body-sm text-light-on-surface-variant tabular-nums" data-design-text-token="body-sm">48.5K обуначӣ</span>
+</div>
+</div>
+<button class="inline-flex items-center justify-center gap-gutter-sm px-gutter-lg py-gutter-sm rounded-full bg-light-secondary-container text-light-on-secondary-container font-label text-label-lg hover:bg-light-surface-variant transition-colors duration-state-change" data-component-id="button-with-icon" data-component-type="button" data-component-variant="with-icon" type="button">
+<span aria-hidden="true" class="material-symbols-outlined text-[18px]">notifications_active</span>
+<span data-design-text-token="label-lg">Огоҳиҳо фаъол</span>
+</button>
+</div>
+<!-- Post Card 1 -->
+<article class="bg-light-surface-container-lowest rounded-lg shadow-sm border border-light-outline-variant/50 overflow-hidden">
+<img alt="Интерфейси нави Telegram Aero" class="w-full h-64 object-cover" src="https://lh3.googleusercontent.com/aida/ALJJyrCX70SHLeOwGF_i4IP04-f_3yLFVvJXnK4S9BYXfJMlfrs3xZiRhbahxH5dAlkagbaOCA9mBfJji3JJcRCYuhtTJ6Ljz0xB4PphwpFVIXfv12lLe84R93hqvc3QD9Qrz_Go-idF2S66UzeUtpNqZcsrTGO8dtL6TRRE38qYxpQZAJQX2i0laZkQ51Prap7lGlpKx6it1MtSneqmxfXGEaDexPw9wCbqhPQ2RBl24L5qx1OiUUM6HUSCvYzyjAQ"/>
+<div class="p-gutter-xl flex flex-col gap-gutter-md">
+<h3 class="font-headline text-headline-md text-light-on-surface text-balance" data-design-text-token="headline-md">Telegram Aero: Насли нави интерфейси веб барои суръат ва зебоӣ</h3>
+<p class="font-body text-body-lg text-light-on-surface-variant text-pretty" data-design-text-token="body-lg">
+                Тарҳи навшудаи веб бо таваҷҷуҳ ба хониши осон, садои овозӣ бо намуди мавҷӣ ва мутобиқати пурра бо алифбои тоҷикӣ. Ҳамаи чатҳо ва каналҳо акнун дар як фазои орому муназзам дастрасанд.
+              </p>
+<div class="flex items-center justify-between pt-gutter-sm border-t border-light-outline-variant/40">
+<div class="flex items-center gap-gutter-sm">
+<span class="inline-flex items-center gap-1 px-2.5 py-1 rounded-full bg-light-secondary-container text-light-on-secondary-container font-label text-label-sm tabular-nums">👍 142</span>
+<span class="inline-flex items-center gap-1 px-2.5 py-1 rounded-full bg-light-surface-container text-light-on-surface-variant font-label text-label-sm tabular-nums">🔥 89</span>
+<span class="inline-flex items-center gap-1 px-2.5 py-1 rounded-full bg-light-surface-container text-light-on-surface-variant font-label text-label-sm tabular-nums">❤️ 64</span>
+</div>
+<div class="flex items-center gap-gutter-md text-light-on-surface-variant">
+<span class="inline-flex items-center gap-1 font-label text-label-sm tabular-nums">
+<span class="material-symbols-outlined text-[16px]">visibility</span>
+                    14.2K
+                  </span>
+<span class="font-label text-label-sm tabular-nums" data-design-text-token="label-sm">12:15</span>
+</div>
+</div>
+<div class="flex items-center justify-between pt-gutter-sm">
+<button class="inline-flex items-center gap-gutter-sm text-light-primary font-label text-label-lg hover:text-accent" type="button">
+<span class="material-symbols-outlined text-[18px]">chat_bubble_outline</span>
+<span class="tabular-nums" data-design-text-token="label-lg">24 шарҳ</span>
+</button>
+<button aria-label="Ирсол кардан" class="inline-flex items-center gap-1 text-light-on-surface-variant hover:text-light-primary font-label text-label-md" type="button">
+<span class="material-symbols-outlined text-[18px]">share</span>
+<span data-design-text-token="label-md">Фиристодан</span>
+</button>
+</div>
+</div>
+</article>
+</div>
+</section>
+</main>
+</div>
+</section><section class="app-page" id="page-settings" data-page="settings" >
+<div class="min-h-[1024px] w-full grid grid-cols-[80px_1fr]" data-stitch-vh="min-h-[1024px]===min-h-screen">
+<!-- Left Folder Rail (Shared App Shell) -->
+<aside class="sticky top-0 min-h-[1024px] bg-light-surface-container-low border-r border-light-outline-variant/60 flex flex-col items-center justify-between py-gutter-lg z-20" data-stitch-vh="min-h-[1024px]===min-h-screen">
+<div class="flex flex-col items-center gap-gutter-lg w-full px-gutter-sm">
+<a aria-label="Телеграм Аэро" class="inline-flex items-center justify-center w-11 h-11 rounded-full bg-light-primary text-light-on-primary shadow-sm hover:bg-accent transition-colors duration-state-change" data-page="chats" href="#chats">
+<span class="material-symbols-outlined text-[22px]" style="font-variation-settings: 'FILL' 1;">send</span>
+</a>
+<nav aria-label="Папкаҳои чат" class="flex flex-col items-center gap-gutter-sm w-full">
+<a class="relative flex flex-col items-center justify-center gap-1 w-full py-gutter-sm rounded-md text-light-on-surface-variant hover:bg-light-surface-container-high transition-colors duration-state-change" data-page="chats" href="#chats">
+<span class="material-symbols-outlined text-[22px]">forum</span>
+<span class="font-label text-label-sm" data-design-text-token="label-sm">Ҳама</span>
+<span class="absolute top-1 right-1 inline-flex items-center justify-center min-w-5 h-5 px-1 rounded-full bg-light-primary text-light-on-primary tabular-nums" data-component-id="badge-numeric" data-component-type="badge" data-component-variant="numeric">
+<span class="font-label text-label-sm" data-design-text-token="label-sm">14</span>
+</span>
+</a>
+<a class="flex flex-col items-center justify-center gap-1 w-full py-gutter-sm rounded-md text-light-on-surface-variant hover:bg-light-surface-container-high transition-colors duration-state-change" data-page="chats" href="#chats">
+<span class="material-symbols-outlined text-[22px]">person</span>
+<span class="font-label text-label-sm" data-design-text-token="label-sm">Шахсӣ</span>
+</a>
+<a class="relative flex flex-col items-center justify-center gap-1 w-full py-gutter-sm rounded-md text-light-on-surface-variant hover:bg-light-surface-container-high transition-colors duration-state-change" data-page="channels" href="#channels">
+<span class="material-symbols-outlined text-[22px]">campaign</span>
+<span class="font-label text-label-sm" data-design-text-token="label-sm">Каналҳо</span>
+<span class="absolute top-1 right-1 inline-flex items-center justify-center min-w-5 h-5 px-1 rounded-full bg-light-surface-container-highest text-light-on-surface tabular-nums">
+<span class="font-label text-label-sm" data-design-text-token="label-sm">5</span>
+</span>
+</a>
+<a class="flex flex-col items-center justify-center gap-1 w-full py-gutter-sm rounded-md bg-light-secondary-container text-light-on-secondary-container transition-colors duration-state-change" data-page="settings" href="#settings">
+<span class="material-symbols-outlined text-[22px]" style="font-variation-settings: 'FILL' 1;">settings</span>
+<span class="font-label text-label-sm" data-design-text-token="label-sm">Танзимот</span>
+</a>
+</nav>
+</div>
+<a aria-label="Профили Фарҳод Каримов" class="relative block" data-page="settings" href="#settings">
+<div aria-label="Фарҳод Каримов" class="w-10 h-10 rounded-full overflow-hidden ring-2 ring-accent" role="img">
+<img alt="Фарҳод Каримов" class="w-full h-full object-cover" src="https://lh3.googleusercontent.com/aida/ALJJyrD7Y2Tw-Yl_GIC5y1vgRd_oQ_yZPhxMuYkd0Eg2n5SfIGRiLK6ATstTYYWG3ldTI4fTYV7nET5OqUytbNDRiMOFhFfVs1chGXf2bppnNZdk8DcxYK2LyDOLkheF8a3UEs1duWGCXo2Zv97L2uc_vc3KmahX6hnVvncL878Pk3PA_IObXEpwq6j0jE6UcFZ_TGRSTJp8I00RF2JRbO9sUdDAmBBiryvJJNyCirJc7Fp-qXYIx2RPXq8"/>
+</div>
+<span aria-label="Онлайн" class="absolute bottom-0 right-0 w-3 h-3 rounded-full bg-online ring-2 ring-light-surface-container-low" data-component-id="badge-dot" data-component-type="badge" data-component-variant="dot" role="status"></span>
+</a>
+</aside>
+<!-- Settings Split Layout -->
+<main class="grid grid-cols-[340px_1fr] min-h-[1024px]" data-stitch-vh="min-h-[1024px]===min-h-screen">
+<!-- Settings Navigation Column -->
+<section aria-label="Менюи танзимот" class="bg-light-surface-container-lowest border-r border-light-outline-variant/60 flex flex-col min-h-[1024px]" data-stitch-vh="min-h-[1024px]===min-h-screen">
+<header class="sticky top-0 bg-light-surface-container-lowest/95 px-gutter-lg py-gutter-lg border-b border-light-outline-variant/40 z-10">
+<h1 class="font-headline text-headline-md text-light-on-surface" data-design-text-token="headline-md">Танзимот</h1>
+</header>
+<div class="p-gutter-md flex flex-col gap-gutter-xs">
+<a class="flex items-center gap-gutter-md px-gutter-md py-gutter-md rounded-md bg-light-secondary-container/70 text-light-on-secondary-container" data-action="noop" href="#">
+<span class="material-symbols-outlined text-[20px]">person</span>
+<span class="font-label text-label-lg" data-design-text-token="label-lg">Профили ман</span>
+</a>
+<a class="flex items-center gap-gutter-md px-gutter-md py-gutter-md rounded-md text-light-on-surface-variant hover:bg-light-surface-container-low transition-colors duration-state-change" data-action="noop" href="#">
+<span class="material-symbols-outlined text-[20px]">notifications</span>
+<span class="font-label text-label-lg" data-design-text-token="label-lg">Огоҳиҳо ва садо</span>
+</a>
+<a class="flex items-center gap-gutter-md px-gutter-md py-gutter-md rounded-md text-light-on-surface-variant hover:bg-light-surface-container-low transition-colors duration-state-change" data-action="noop" href="#">
+<span class="material-symbols-outlined text-[20px]">lock</span>
+<span class="font-label text-label-lg" data-design-text-token="label-lg">Махфият ва амният</span>
+</a>
+<a class="flex items-center gap-gutter-md px-gutter-md py-gutter-md rounded-md text-light-on-surface-variant hover:bg-light-surface-container-low transition-colors duration-state-change" data-action="noop" href="#">
+<span class="material-symbols-outlined text-[20px]">palette</span>
+<span class="font-label text-label-lg" data-design-text-token="label-lg">Намуди зоҳирӣ</span>
+</a>
+<a class="flex items-center justify-between px-gutter-md py-gutter-md rounded-md text-light-on-surface-variant hover:bg-light-surface-container-low transition-colors duration-state-change" data-action="noop" href="#">
+<span class="flex items-center gap-gutter-md">
+<span class="material-symbols-outlined text-[20px]">language</span>
+<span class="font-label text-label-lg" data-design-text-token="label-lg">Забон</span>
+</span>
+<span class="font-label text-label-md text-light-primary" data-design-text-token="label-md">Тоҷикӣ</span>
+</a>
+<a class="flex items-center justify-between px-gutter-md py-gutter-md rounded-md text-light-on-surface-variant hover:bg-light-surface-container-low transition-colors duration-state-change" data-action="noop" href="#">
+<span class="flex items-center gap-gutter-md">
+<span class="material-symbols-outlined text-[20px]">devices</span>
+<span class="font-label text-label-lg" data-design-text-token="label-lg">Дастгоҳҳои фаъол</span>
+</span>
+<span class="font-label text-label-md text-light-on-surface-variant tabular-nums" data-design-text-token="label-md">3</span>
+</a>
+</div>
+</section>
+<!-- Settings Detail Pane -->
+<section aria-label="Тафсилоти профил ва танзимот" class="bg-light-surface p-gutter-xl flex flex-col gap-gutter-xl max-w-3xl">
+<!-- Profile Hero Card -->
+<div class="bg-light-surface-container-lowest rounded-lg p-gutter-xl border border-light-outline-variant/60 flex items-center justify-between gap-gutter-lg">
+<div class="flex items-center gap-gutter-xl">
+<button aria-label="Тағйири акси профил" class="relative w-20 h-20 rounded-full overflow-hidden group shrink-0 ring-4 ring-light-secondary-container/50" data-component-id="avatar-editable" data-component-type="avatar" data-component-variant="editable" type="button">
+<img alt="Фарҳод Каримов" class="w-full h-full object-cover" src="https://lh3.googleusercontent.com/aida/ALJJyrD7Y2Tw-Yl_GIC5y1vgRd_oQ_yZPhxMuYkd0Eg2n5SfIGRiLK6ATstTYYWG3ldTI4fTYV7nET5OqUytbNDRiMOFhFfVs1chGXf2bppnNZdk8DcxYK2LyDOLkheF8a3UEs1duWGCXo2Zv97L2uc_vc3KmahX6hnVvncL878Pk3PA_IObXEpwq6j0jE6UcFZ_TGRSTJp8I00RF2JRbO9sUdDAmBBiryvJJNyCirJc7Fp-qXYIx2RPXq8"/>
+<span aria-hidden="true" class="absolute inset-0 bg-light-on-surface/40 flex items-center justify-center opacity-0 group-hover:opacity-100 transition-opacity duration-state-change">
+<span class="material-symbols-outlined text-light-surface text-[22px]">photo_camera</span>
+</span>
+</button>
+<div class="flex flex-col gap-1">
+<h2 class="font-headline text-headline-lg text-light-on-surface" data-design-text-token="headline-lg">Фарҳод Каримов</h2>
+<div class="flex items-center gap-gutter-md">
+<span class="font-mono text-mono-sm text-light-on-surface-variant tabular-nums" data-design-text-token="mono-sm">+992 90 123 4567</span>
+<span class="font-body text-body-md text-light-primary" data-design-text-token="body-md">@farhod_dev</span>
+</div>
+<p class="font-body text-body-md text-light-on-surface-variant mt-0.5" data-design-text-token="body-md">Senior Frontend &amp; UI Engineer • Душанбе</p>
+</div>
+</div>
+<button class="inline-flex items-center justify-center gap-gutter-sm px-gutter-xl py-gutter-sm rounded-full bg-light-primary text-light-on-primary font-label text-label-lg hover:bg-accent transition-colors duration-state-change shrink-0" data-component-id="button-primary" data-component-type="button" data-component-variant="primary" type="button">
+<span data-design-text-token="label-lg">Таҳрири профил</span>
+</button>
+</div>
+<!-- Appearance Card -->
+<div class="bg-light-surface-container-lowest rounded-lg p-gutter-xl border border-light-outline-variant/60 flex flex-col gap-gutter-lg">
+<div class="flex items-center justify-between">
+<h3 class="font-title text-title-lg text-light-on-surface" data-design-text-token="title-lg">Намуди зоҳирӣ</h3>
+<span class="font-label text-label-sm text-light-on-surface-variant" data-design-text-token="label-sm">Telegram Aero Theme</span>
+</div>
+<div class="grid grid-cols-3 gap-gutter-md">
+<button class="p-gutter-md rounded-md border-2 border-accent bg-light-surface-container-low flex flex-col items-start gap-gutter-sm text-left" type="button">
+<div class="w-full h-12 rounded-sm bg-chat-canvas border border-light-outline-variant/50 flex items-center justify-end px-2">
+<span class="w-10 h-4 rounded-full bg-bubble-out"></span>
+</div>
+<span class="font-label text-label-lg text-light-primary" data-design-text-token="label-lg">Рӯзона (Aero)</span>
+</button>
+<button class="p-gutter-md rounded-md border border-light-outline-variant/60 bg-light-surface-container-lowest flex flex-col items-start gap-gutter-sm text-left hover:border-accent/60 transition-colors duration-state-change" type="button">
+<div class="w-full h-12 rounded-sm bg-dark-surface border border-dark-outline-variant flex items-center justify-end px-2">
+<span class="w-10 h-4 rounded-full bg-dark-secondary-container"></span>
+</div>
+<span class="font-label text-label-lg text-light-on-surface" data-design-text-token="label-lg">Шабона</span>
+</button>
+<button class="p-gutter-md rounded-md border border-light-outline-variant/60 bg-light-surface-container-lowest flex flex-col items-start gap-gutter-sm text-left hover:border-accent/60 transition-colors duration-state-change" type="button">
+<div class="w-full h-12 rounded-sm bg-light-surface-container border border-light-outline-variant/50 flex items-center justify-center">
+<span class="material-symbols-outlined text-[20px] text-light-on-surface-variant">brightness_auto</span>
+</div>
+<span class="font-label text-label-lg text-light-on-surface" data-design-text-token="label-lg">Системавӣ</span>
+</button>
+</div>
+</div>
+<!-- Privacy & Active Sessions -->
+<div class="bg-light-surface-container-lowest rounded-lg p-gutter-xl border border-light-outline-variant/60 flex flex-col gap-gutter-lg">
+<h3 class="font-title text-title-lg text-light-on-surface" data-design-text-token="title-lg">Махфият ва дастгоҳҳо</h3>
+<div class="flex flex-col divide-y divide-light-outline-variant/40">
+<div class="py-gutter-md flex items-center justify-between">
+<div>
+<p class="font-body text-body-lg text-light-on-surface" data-design-text-token="body-lg">Тасдиқи дузинагӣ (2FA)</p>
+<p class="font-body text-body-sm text-light-on-surface-variant" data-design-text-token="body-sm">Ҳифзи иловагии аккаунт бо рамзи махфӣ</p>
+</div>
+<span class="px-gutter-md py-1 rounded-full bg-light-secondary-container text-light-on-secondary-container font-label text-label-md" data-design-text-token="label-md">Фаъол</span>
+</div>
+<div class="py-gutter-md flex items-center justify-between">
+<div class="flex items-center gap-gutter-md">
+<span class="material-symbols-outlined text-[22px] text-light-primary">laptop_mac</span>
+<div>
+<p class="font-body text-body-lg text-light-on-surface" data-design-text-token="body-lg">Chrome • macOS</p>
+<p class="font-body text-body-sm text-light-on-surface-variant" data-design-text-token="body-sm">Душанбе, Тоҷикистон • Ҳозир фаъол</p>
+</div>
+</div>
+<span class="font-label text-label-sm text-light-primary" data-design-text-token="label-sm">Онлайн</span>
+</div>
+<div class="py-gutter-md flex items-center justify-between">
+<div class="flex items-center gap-gutter-md">
+<span class="material-symbols-outlined text-[22px] text-light-on-surface-variant">smartphone</span>
+<div>
+<p class="font-body text-body-lg text-light-on-surface" data-design-text-token="body-lg">iPhone 15 Pro</p>
+<p class="font-body text-body-sm text-light-on-surface-variant" data-design-text-token="body-sm">Душанбе, Тоҷикистон • 2 соат пеш</p>
+</div>
+</div>
+</div>
+</div>
+</div>
+<!-- Isolated Destructive Action -->
+<div class="flex justify-end">
+<button class="inline-flex items-center gap-gutter-sm px-gutter-lg py-gutter-sm rounded-full text-light-error hover:bg-light-error-container/50 font-label text-label-lg transition-colors duration-state-change" type="button">
+<span class="material-symbols-outlined text-[18px]">logout</span>
+<span data-design-text-token="label-lg">Баромадан аз аккаунт</span>
+</button>
+</div>
+</section>
+</main>
+</div>
+</section>
+<div id="toast" role="status"></div><div id="modal-wrap"><div id="modal" role="dialog" aria-modal="true"></div></div>
+<input type="file" id="hidden-file" accept="image/*,video/*" style="display:none">
+<script>
+(()=>{
+const pages=[...document.querySelectorAll('.app-page')],nav=[...document.querySelectorAll('#global-nav button')];
+const winterBtn=document.querySelector('#winter-toggle');winterBtn?.addEventListener('click',()=>{const on=document.body.classList.toggle('winter-mode');winterBtn.classList.toggle('winter-active',on);winterBtn.textContent=on?'❄️ Зимистон: ON':'❄️ Зимистон';toast(on?'Режими зимистона фаъол шуд ☃️':'Режими зимистона хомӯш шуд')});
+function showPage(name){pages.forEach(p=>p.classList.toggle('active',p.dataset.page===name));nav.forEach(b=>b.classList.toggle('active',b.dataset.page===name));window.location.hash=name;}
+nav.forEach(b=>b.addEventListener('click',()=>showPage(b.dataset.page)));
+document.querySelectorAll('[data-page]').forEach(a=>{if(!a.matches('#global-nav button'))a.addEventListener('click',e=>{e.preventDefault();showPage(a.dataset.page)})});
+let current=location.hash.slice(1);showPage(['chats','channels','settings'].includes(current)?current:'chats');
+let toastTimer;function toast(t){const el=document.querySelector('#toast');el.textContent=t;el.style.display='block';clearTimeout(toastTimer);toastTimer=setTimeout(()=>el.style.display='none',2600)}
+const modalWrap=document.querySelector('#modal-wrap'),modal=document.querySelector('#modal');function openModal(title,content,actions=[]){modal.innerHTML='<h3>'+title+'</h3>'+content+'<div class="modal-actions">'+actions.map((a,i)=>'<button class="'+(i?'secondary':'')+'" data-modal-btn="'+i+'">'+a+'</button>').join('')+'</div>';modalWrap.style.display='flex';modal.querySelectorAll('[data-modal-btn]').forEach(b=>b.addEventListener('click',()=>{if(b.dataset.modalBtn==='0'){modalWrap.style.display='none'}else modalWrap.style.display='none'}));}modalWrap.addEventListener('click',e=>{if(e.target===modalWrap)modalWrap.style.display='none'});
+// Search filter on both lists
+for(const inp of document.querySelectorAll('input[type=search]')){inp.addEventListener('input',()=>{let q=inp.value.trim().toLowerCase();let list=inp.closest('section');list?.querySelectorAll('a,button').forEach(item=>{if(item.closest('header')||item.closest('nav'))return;let text=item.textContent.toLowerCase();if(item.querySelector('img')||item.querySelector('span'))item.style.display=!q||text.includes(q)?'':'none';});});}
+// chat selection and composer
+const chatPage=document.querySelector('#page-chats');if(chatPage){let chatItems=[...chatPage.querySelectorAll('a[href="#"]')];chatItems.forEach(a=>a.addEventListener('click',()=>{chatItems.forEach(x=>x.classList.remove('bg-light-secondary-container/70'));a.classList.add('bg-light-secondary-container/70');const name=a.querySelector('span')?.textContent?.trim()||a.textContent.trim().slice(0,40);toast('Чат интихоб шуд: '+name)}));
+const msgInput=chatPage.querySelector('input[aria-label="Паём нависед"]');const sendBtn=chatPage.querySelector('button[aria-label="Фиристодани паём"]');const messages=chatPage.querySelector('section[aria-label="Гуфтугӯи фаъол"]>div');function sendMsg(){let text=msgInput?.value.trim();if(!text)return;let div=document.createElement('div');div.className='sent-message';div.textContent=text;messages?.appendChild(div);msgInput.value='';messages?.scrollTo?.({top:messages.scrollHeight,behavior:'smooth'});toast('Паём ба намоиши чат илова шуд (demo)')};sendBtn?.addEventListener('click',sendMsg);msgInput?.addEventListener('keydown',e=>{if(e.key==='Enter'){e.preventDefault();sendMsg()}});
+chatPage.querySelector('button[aria-label="Иловаи файл"]')?.addEventListener('click',()=>{const f=document.querySelector('#hidden-file');f.onchange=()=>{if(f.files[0])toast('Файл интихоб шуд: '+f.files[0].name)};f.click()});
+chatPage.querySelector('button[aria-label="Паёми овозӣ"]')?.addEventListener('click',()=>toast('Паёми овозӣ — режими demo'));
+chatPage.querySelector('button[aria-label="Эмодзи ва стикерҳо"]')?.addEventListener('click',()=>openModal('Эмодзиҳо','<div style="display:flex;gap:12px;font-size:26px;flex-wrap:wrap">😀 😎 😂 ❤️ 👍 🎉 🌟 🤝 🥳</div>', ['Пӯшидан']));
+chatPage.querySelector('button[aria-label="Занги овозӣ"]')?.addEventListener('click',()=>openModal('Занги овозӣ','<p>Ин занг танҳо намоиши demo аст.</p>', ['Фаҳмо']));chatPage.querySelector('button[aria-label="Видеозанг"]')?.addEventListener('click',()=>openModal('Видеозанг','<p>Видеозанг танҳо намоиши demo аст.</p>', ['Фаҳмо']));
+chatPage.querySelector('button[aria-label="Паёми нав"]')?.addEventListener('click',()=>toast('Чати нав: demo'));
+chatPage.querySelectorAll('button').forEach(b=>{const label=(b.getAttribute('aria-label')||b.textContent||'').trim();if(label.includes('Занг')&&!b.hasAttribute('aria-label'))b.addEventListener('click',()=>openModal('Занги овозӣ','<p>Занг танҳо demo мебошад.</p>',['Фаҳмо']));if(label.includes('Видео')&&!b.hasAttribute('aria-label'))b.addEventListener('click',()=>openModal('Видеозанг','<p>Видео танҳо demo мебошад.</p>',['Фаҳмо']));if(label.includes('Бесадо'))b.addEventListener('click',()=>toast('Огоҳиҳои чат: demo'));if(label.includes('Шумо'))b.addEventListener('click',()=>{const f=document.querySelector('#hidden-file');f.accept='image/*,video/*';f.onchange=()=>{if(f.files[0])toast('Story интихоб шуд: '+f.files[0].name)};f.click()});if(['Малика','Рустам','Зарина'].some(n=>label.includes(n)))b.addEventListener('click',()=>toast('Story кушода шуд: '+label));if(label==='close'||label.includes('Пӯшидан'))b.addEventListener('click',()=>{modalWrap.style.display='none';toast('Панел пӯшида шуд')});});
+chatPage.querySelector('button[aria-label="Ҷустуҷӯ дар чат"]')?.addEventListener('click',()=>toast('Ҷустуҷӯро аз майдони боло истифода бар'));
+chatPage.querySelector('button[aria-label="Маълумоти чат"]')?.addEventListener('click',()=>openModal('Маълумоти чат','<p>Маълумоти чат — интерфейси demo.</p>', ['Пӯшидан']));
+chatPage.querySelector('button[aria-label="Шунидани паёми овозӣ"]')?.addEventListener('click',()=>toast('Плеери аудио demo аст'));
+}
+// channel page actions
+const channelPage=document.querySelector('#page-channels');if(channelPage){channelPage.querySelector('button')?.addEventListener('click',()=>{const f=document.querySelector('#hidden-file');f.accept='image/*,video/*';f.onchange=()=>{if(f.files[0])toast('Story интихоб шуд: '+f.files[0].name)};f.click()});channelPage.querySelectorAll('button').forEach(b=>{let txt=b.textContent;if(txt.includes('Огоҳиҳо фаъол'))b.addEventListener('click',()=>{b.dataset.enabled=b.dataset.enabled==='1'?'0':'1';b.textContent=b.dataset.enabled==='1'?'notifications_off Огоҳиҳо хомӯш':'notifications_active Огоҳиҳо фаъол';toast(b.dataset.enabled==='1'?'Огоҳиҳо фаъол шуданд':'Огоҳиҳо хомӯш шуданд')});if(txt.includes('шарҳ'))b.addEventListener('click',()=>openModal('Шарҳҳо','<p>Шарҳҳо дар ин прототип танҳо demo мебошанд.</p><input placeholder="Шарҳ нависед" style="width:100%;padding:8px;border:1px solid #ccd;border-radius:8px">',['Пӯшидан']));if(txt.includes('Фиристодан'))b.addEventListener('click',()=>{if(navigator.share){navigator.share({title:'Канал',text:'Ин каналро бин'}).catch(()=>{})}else toast('Пайванди demo барои фиристодан')});});}
+// settings controls
+const settings=document.querySelector('#page-settings');if(settings){settings.querySelectorAll('button').forEach(b=>{const text=b.textContent.trim();if(text.includes('Рӯзона'))b.addEventListener('click',()=>{document.body.classList.remove('theme-dark');toast('Намуди рӯзона фаъол')});if(text.includes('Шабона'))b.addEventListener('click',()=>{document.body.classList.add('theme-dark');toast('Намуди шабона фаъол')});if(text.includes('Системавӣ'))b.addEventListener('click',()=>{document.body.classList.toggle('theme-dark',matchMedia('(prefers-color-scheme: dark)').matches);toast('Намуди системавӣ интихоб шуд')});if(text.includes('Таҳрири профил'))b.addEventListener('click',()=>openModal('Таҳрири профил','<label>Ном <input id="edit-name" value="Фарҳод Каримов" style="display:block;width:100%;padding:8px;border:1px solid #ccd;border-radius:8px"></label><label style="display:block;margin-top:8px">Username <input value="@farhod_dev" style="display:block;width:100%;padding:8px;border:1px solid #ccd;border-radius:8px"></label><p>Маълумот дар ин demo захира намешавад.</p>',['Пӯшидан','Иҷро']));if(text.includes('Баромадан'))b.addEventListener('click',()=>openModal('Баромадан','<p>Баромадан танҳо demo мебошад.</p>',['Пӯшидан','Тасдиқ']));});
+settings.querySelector('button[aria-label="Тағйири акси профил"]')?.addEventListener('click',()=>{const f=document.querySelector('#hidden-file');f.accept='image/*';f.onchange=()=>{if(!f.files[0])return;let url=URL.createObjectURL(f.files[0]);settings.querySelectorAll('img').forEach(img=>img.src=url);toast('Акси профил иваз шуд (танҳо дар ҳамин сессия)')};f.click()});
+settings.querySelectorAll('a[href="#"]').forEach(a=>a.addEventListener('click',e=>{e.preventDefault();let title=a.textContent.trim();openModal(title,'<p>Ин бахш интерфейси demo аст, танзими серверӣ надорад.</p>',['Пӯшидан'])}));}
+// clickable inert anchors handled with feedback
+ document.querySelectorAll('a[data-action="noop"]').forEach(a=>a.addEventListener('click',e=>{e.preventDefault();toast('Ин тугма дар demo') }));
+})();
+</script></body></html>
